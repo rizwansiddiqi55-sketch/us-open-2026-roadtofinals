@@ -36,8 +36,98 @@ main.wide{max-width:1000px}
 <div class="tbnav"><div class="in"><a class="brand" href="/" aria-label="TennisByte home"><img class="tblogo" src="/icons/tennisbyte-logo-concept1-loop.png" alt="TennisByte logo" width="119" height="52"><b>Tennis<span>Byte</span>.com</b></a><nav aria-label="Site menu"><a href="/home">HOME</a><a href="/atp-finals-2026/#live" class="live">LIVE</a><a href="/atp-finals-2026/#schedule">MATCHES</a><a href="/home#tournaments">TOURNAMENTS</a><a href="/players">PLAYERS</a><a href="/rankings">RANKINGS</a><a href="/h2h">H2H</a><a href="/stats">STATS</a><a href="/news">NEWS</a><a href="/warm-up">FITNESS</a></nav><div class="tools"><button type="button" id="tbSearch" aria-label="Search"><span class="ic">&#128269;</span><span class="lb">Search</span></button><button type="button" id="tbFav" aria-label="Favourites"><span class="ic">&#11088;</span><span class="lb">Favourites</span><span class="cnt"></span></button><button type="button" id="tbTheme" aria-label="Switch to dark mode"><span class="ic">&#127769;</span><span class="lb">Dark</span></button></div></div></div><main class="wide">
 <h1>Fitness Tips &amp; Warm-Up</h1>
 <p class="wu-lead">Tennis asks for sudden sprints, stops, twists and overhead hits. A few minutes of preparation before you play and some easy stretching afterwards lowers the chance of strains and overuse injuries. This is general fitness information, not medical advice.</p>
-<nav class="fit-chips" aria-label="On this page"><a href="#fit">Fitness tips</a><a href="#b">Before you play</a><a href="#mw">Quick warm-up</a><a href="#a">After you play</a><a href="#i">Injuries</a></nav>
+<nav class="fit-chips" aria-label="On this page"><a href="#coach">Ask the coach</a><a href="#fit">Fitness tips</a><a href="#b">Before you play</a><a href="#mw">Quick warm-up</a><a href="#a">After you play</a><a href="#i">Injuries</a></nav>
 <style>.fit-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fit-chips a{border:2px solid #1f6feb;color:var(--ink);border-radius:999px;padding:5px 16px;text-decoration:none;font:600 15px Oswald,Arial,sans-serif;letter-spacing:.5px}.fit-chips a:hover{background:#1f6feb;color:#fff}.fit-g{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 18px}@media(min-width:760px){.fit-g{grid-template-columns:1fr 1fr}}.fit-g>div{border-radius:14px;padding:14px;border-top:6px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%)}.fit-g h3{margin:0 0 4px;font:600 19px/1.2 Oswald,Arial,sans-serif}.fit-g p{margin:0;font-size:15.5px;line-height:1.5}.fit-g ul{margin:6px 0 0 18px;padding:0;font-size:15.5px}.fit-wk{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15.5px}.fit-wk td{padding:7px 8px;border-top:1px solid rgba(128,128,128,.3)}.fit-wk td:first-child{font:700 15px Oswald,Arial,sans-serif;width:90px}</style>
+
+<section id="coach" aria-labelledby="coachT">
+<style>
+.cc{border-radius:18px;overflow:hidden;border:2px solid #1f6feb;background:linear-gradient(180deg,rgba(31,111,235,.10),transparent 60%);margin:16px 0 8px}
+.cc-h{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(120deg,#0F2350,#1b4fb0);color:#fff}
+.cc-h svg{width:54px;height:54px;flex:none}
+.cc-h h2{margin:0;font:700 22px/1.1 Oswald,Arial,sans-serif;color:#fff}.cc-h p{margin:2px 0 0;font-size:13px;opacity:.85;line-height:1.3}
+.cc-log{max-height:420px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.cc-b,.cc-u{max-width:92%;padding:9px 12px;border-radius:14px;font-size:15.5px;line-height:1.45}
+.cc-b{align-self:flex-start;background:rgba(128,128,128,.14);border-bottom-left-radius:4px}.cc-b b{font-weight:700}.cc-b ul{margin:6px 0 2px 18px;padding:0}.cc-b li{margin:2px 0}.cc-b h4{margin:8px 0 2px;font:600 17px Oswald,Arial,sans-serif}
+.cc-u{align-self:flex-end;background:#1f6feb;color:#fff;border-bottom-right-radius:4px}
+.cc-warn{border-left:4px solid #d6336c;padding:6px 10px;margin:8px 0;background:rgba(214,51,108,.10);border-radius:6px}
+.cc-q{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px}
+.cc-q button{font:600 14.5px Oswald,Arial,sans-serif;letter-spacing:.4px;border:2px solid #1f6feb;background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.cc-q button:hover,.cc-q button:focus{background:#1f6feb;color:#fff}
+.cc-q button.pri{background:#D4E34A;border-color:#D4E34A;color:#0F2350}
+.cc-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(128,128,128,.3)}
+.cc-f input{flex:1;min-width:0;font:16px Georgia,serif;padding:9px 12px;border-radius:999px;border:2px solid rgba(128,128,128,.5);background:var(--bg);color:var(--ink)}
+.cc-f button{font:600 15px Oswald,Arial,sans-serif;letter-spacing:.5px;border:0;border-radius:999px;background:#1f6feb;color:#fff;padding:0 18px;cursor:pointer}
+.cc-n{font-size:12.5px;color:var(--mut);padding:0 14px 12px}
+</style>
+<div class="cc">
+<div class="cc-h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="40" height="34" rx="12" fill="#D4E34A"/><rect x="18" y="22" width="28" height="18" rx="8" fill="#0F2350"/><circle cx="26" cy="31" r="4" fill="#7ed957"/><circle cx="38" cy="31" r="4" fill="#7ed957"/><rect x="26" y="43" width="12" height="3" rx="1.5" fill="#0F2350"/><rect x="30.5" y="6" width="3" height="10" fill="#D4E34A"/><circle cx="32" cy="6" r="4" fill="#ef6c2f"/><rect x="6" y="28" width="6" height="12" rx="3" fill="#1f6feb"/><rect x="52" y="28" width="6" height="12" rx="3" fill="#1f6feb"/><rect x="20" y="52" width="24" height="8" rx="4" fill="#1f6feb"/></svg><div><h2 id="coachT">TennisByte Fitness Coach</h2><p>Free and instant. Ask a question or build a plan. No sign-up, nothing is saved or sent anywhere.</p></div></div>
+<div class="cc-log" id="ccLog" aria-live="polite"></div>
+<div class="cc-q" id="ccQ"></div>
+<form class="cc-f" id="ccF" autocomplete="off"><input id="ccI" type="text" maxlength="120" placeholder="Ask e.g. &ldquo;how do I avoid tennis elbow?&rdquo;" aria-label="Ask the fitness coach"><button type="submit">ASK</button></form>
+<p class="cc-n">General fitness information for recreational players, not medical advice. If you have pain, an injury or a medical condition, see a doctor or physiotherapist first.</p>
+</div>
+<script>
+(function(){
+var log=document.getElementById('ccLog'),qs=document.getElementById('ccQ'),form=document.getElementById('ccF'),inp=document.getElementById('ccI');
+function el(c,h){var d=document.createElement('div');d.className=c;if(h!=null)d.innerHTML=h;return d}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bot(h){log.appendChild(el('cc-b',h));log.scrollTop=log.scrollHeight}
+function user(t){var d=el('cc-u');d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function opts(list){qs.innerHTML='';list.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];if(o[2])b.className='pri';b.onclick=function(){user(o[0]);o[1]()};qs.appendChild(b)})}
+var TOPICS=[['Build my plan',function(){startPlan()},1],['How long to warm up?',function(){ans('warm')}],['What to eat before a match?',function(){ans('eat')}],['Avoid tennis elbow',function(){ans('elbow')}],['Playing in the UAE heat',function(){ans('heat')}],['Recovery and sleep',function(){ans('rest')}]];
+function menu(){opts(TOPICS)}
+var FAQ={
+warm:'<b>Warm-up:</b> spend 8&ndash;10 minutes on <i>dynamic</i> moves before you play: easy jog or skipping, leg swings, lunges with a twist, arm circles, then easy rallies. Save long held stretches for afterwards. See <a href="#b">Before you play</a>.',
+after:'<b>After you play:</b> walk for 2&ndash;3 minutes, then hold each stretch 20&ndash;30 seconds, twice (shoulders, wrists, quads, hamstrings, calves, hips). It should feel like a gentle pull, never sharp pain. See <a href="#a">After you play</a>.',
+eat:'<b>Food and drink:</b> eat carbohydrate with a little protein 2&ndash;3 hours before you play, and drink water through the day. Have a snack with protein within an hour after. Add electrolytes for sessions over an hour or in the heat.',
+elbow:'<b>Tennis elbow (pain on the outside of the elbow):</b> strengthen the forearm with slow wrist extensions, check your grip size and string tension (softer strings are kinder), and avoid long sessions with heavy, wet balls. If the pain persists, see a doctor or physio.',
+shoulder:'<b>Shoulder (serve):</b> overhead hitting loads the rotator cuff. Do band external rotations and shoulder-blade exercises twice a week, and build up the number of serves gradually instead of jumping from none to a hundred.',
+knee:'<b>Knees:</b> build leg strength with squats, step-ups and lunges, add playing time gradually, and keep a rest day between hard sessions. Pain that lasts or swelling needs a doctor or physio.',
+ankle:'<b>Ankles:</b> wear court shoes that still have grip and cushioning, practise single-leg balance, and avoid playing on a wet or dusty court. Replace worn shoes.',
+back:'<b>Lower back:</b> train the core and hip mobility, keep the serve rhythmic instead of over-arching, and stretch the hip flexors after play. Back pain that spreads, or comes with numbness, needs a doctor.',
+heat:'<b>Heat in the UAE:</b> play early or late in the day, drink before and during play, add electrolytes for long sessions, wear a cap and sun protection, and <b>stop</b> if you feel dizzy, sick or stop sweating.',
+rest:'<b>Recovery:</b> aim for 7&ndash;9 hours of sleep, keep one or two easy days a week, and take a lighter day after a hard match. Soreness that fades in a day or two is normal; sharp or lingering pain is not.',
+often:'<b>How often:</b> a good base is 2&ndash;3 easy cardio sessions, 2 strength sessions and your tennis each week. Raise your total weekly load by no more than about 10% at a time.',
+shoes:'<b>Shoes and kit:</b> wear court shoes for your surface and replace them when the tread is smooth or the cushioning feels flat. Match grip size and string tension to what your arm tolerates.',
+speed:'<b>Speed and footwork:</b> 10 minutes after a warm-up: ladder drills, side shuffles, split steps and short cone sprints. Quality matters more than volume, so stop when your footwork gets sloppy.',
+stamina:'<b>Stamina:</b> build a base with 2&ndash;3 easy cardio sessions (jog, bike or swim, 20&ndash;40 min). Add one interval session: 20 seconds hard, 40 seconds easy, 8&ndash;10 rounds, to match the stop-start pattern of points.',
+strength:'<b>Strength:</b> legs (squats, lunges, step-ups, calf raises), core (planks, side planks), and shoulders and forearms (band external rotations, rows, wrist curls) twice a week. Start with body weight or light loads.',
+match:'<b>Before a match:</b> do not try new exercises in the last two days, sleep well, eat carbohydrate 2&ndash;3 hours before, drink steadily, and do your 8&ndash;10 minute dynamic warm-up. A quick on-court routine (groundstrokes, volleys, overheads, serves, returns) comes after that.',
+hi:'Hi! I can build a weekly plan or answer quick questions about warm-ups, food, heat, recovery, injuries, shoes and training. What would you like?'
+};
+var KEYS=[['warm',/warm|before (you )?play|dynamic/],['after',/after (you )?play|stretch|cool ?down|static/],['eat',/\b(eat|eating|ate)\b|food|diet|nutrition|carb|protein|snack|drink|water|hydrat|electrolyte/],['elbow',/elbow|forearm|wrist/],['shoulder',/shoulder|rotator|serve|serving/],['knee',/knee/],['ankle',/ankle|sprain/],['back',/\bback\b|spine|lumbar/],['heat',/\bheat|\bhot\b|summer|\bsun\b|sunscreen|\buae\b|dubai|abu dhabi|humid|\bcap\b/],['rest',/\brest\b|sleep|recover|\bsore|tired|fatigue/],['often',/often|week|schedule|frequency|how many|how much/],['shoes',/shoe|trainer|kit|string|grip|racket|racquet/],['speed',/speed|footwork|agility|fast|quick|move|movement/],['stamina',/stamina|cardio|endurance|\bfit(ness)?\b|\brun|\bjog|breath/],['strength',/strength|gym|weight|muscle|squat|core|plank/],['match',/match|tournament|competition|game day/],['hi',/^(hi|hello|hey|salam|assalam|hola)\b/]];
+function ans(k){bot(FAQ[k]);menu()}
+function guess(t){t=t.toLowerCase();if(/plan|program|routine|schedule me|build/.test(t)){startPlan();return}for(var i=0;i<KEYS.length;i++)if(KEYS[i][1].test(t)){ans(KEYS[i][0]);return}bot('I can only help with tennis fitness, warm-ups, recovery, food and drink, heat and injury prevention. Try one of the buttons, or ask something like &ldquo;how long should I warm up?&rdquo;.');menu()}
+var P={};
+function startPlan(){P={};bot('Let&rsquo;s build your plan. First, <b>what is your level?</b>');opts([['Beginner',function(){P.lv=0;ask2()}],['Intermediate',function(){P.lv=1;ask2()}],['Advanced',function(){P.lv=2;ask2()}]])}
+function ask2(){bot('What is your <b>main goal</b>?');opts([['Stamina',function(){P.g='stamina';ask3()}],['Strength',function(){P.g='strength';ask3()}],['Speed and footwork',function(){P.g='speed';ask3()}],['Avoid injuries',function(){P.g='injury';ask3()}],['All-round',function(){P.g='all';ask3()}],['Get ready for a match',function(){P.g='match';ask4()}]])}
+function ask3(){bot('How many days a week can you train (not counting rest)?');opts([['2 days',function(){P.d=2;ask4()}],['3 days',function(){P.d=3;ask4()}],['4 days',function(){P.d=4;ask4()}],['5 days',function(){P.d=5;ask4()}]])}
+function ask4(){bot('Do you have any <b>pain or a past injury</b> right now?');opts([['No',function(){P.p='none';plan()}],['Shoulder',function(){P.p='shoulder';plan()}],['Elbow or wrist',function(){P.p='elbow';plan()}],['Knee',function(){P.p='knee';plan()}],['Ankle or foot',function(){P.p='ankle';plan()}],['Lower back',function(){P.p='back';plan()}]])}
+var LVN=['beginner','intermediate','advanced'],GN={stamina:'stamina',strength:'strength',speed:'speed and footwork',injury:'avoiding injuries',all:'all-round fitness',match:'match preparation'};
+function plan(){
+var S=[2,3,3][P.lv],R=[6,8,10][P.lv],C=['20&ndash;30','30&ndash;40','40&ndash;45'][P.lv],h='';
+var X={leg:'Leg strength: squats, lunges, step-ups, calf raises ('+S+' sets of 8&ndash;10)',up:'Shoulders and arms: band external rotations, rows, push-ups, wrist curls and extensions ('+S+' sets of 10)',core:'Core and balance: planks, side planks, single-leg balance ('+S+' rounds of 30&ndash;40 s)',card:'Easy cardio, '+C+' min (jog, bike or swim), then stretching',intv:'Intervals: 20 s hard / 40 s easy, '+R+' rounds, after a warm-up',foot:'Footwork: ladder, side shuffles, split steps, cone sprints, about 10 min of good-quality work',ten:'Tennis: drills or match play (use your full warm-up)',mob:'Mobility and stretching, 20 min, plus a gentle walk'};
+var POOL={stamina:['card','intv','ten','leg','core','foot'],strength:['leg','up','core','ten','card','mob'],speed:['foot','leg','ten','intv','core','card'],injury:['leg','up','mob','ten','card','core'],all:['leg','card','ten','up','intv','core']};
+if(P.g==='match'){
+ h='<h4>Match preparation</h4><ul><li><b>2&ndash;3 days before:</b> your last proper session. Keep it normal, not harder.</li><li><b>1 day before:</b> light only: short hit, easy mobility, no new exercises.</li><li><b>Sleep:</b> aim for 7&ndash;9 hours, especially the night before.</li><li><b>Food and drink:</b> carbohydrate with a little protein 2&ndash;3 hours before, steady water, electrolytes if it is hot.</li><li><b>On the day:</b> do the 8&ndash;10 min dynamic warm-up (<a href="#b">see it here</a>), then a quick on-court routine. Stretch afterwards (<a href="#a">see it here</a>).</li></ul>';
+}else{
+ var pool=POOL[P.g],ses=[];for(var i=0;i<P.d;i++)ses.push('<li><b>Day '+(i+1)+':</b> '+X[pool[i]]+'</li>');
+ h='<h4>Your weekly plan: '+LVN[P.lv]+', '+GN[P.g]+', '+P.d+' days a week</h4><ul>'+ses.join('')+'</ul><p>Use the other days for rest, a gentle walk or light stretching. Always do the warm-up (<a href="#b">see it here</a>) before tennis or hard sessions and the stretches (<a href="#a">see them here</a>) afterwards.</p>';
+}
+if(P.p!=='none'){
+ var PN={shoulder:'shoulder',elbow:'elbow or wrist',knee:'knee',ankle:'ankle or foot',back:'lower back'};
+ h+='<div class="cc-warn"><b>You mentioned '+PN[P.p]+' pain.</b> Please see a doctor or physiotherapist before starting, especially if the pain is sharp, there is swelling or numbness, or it lasts for days. Until you are cleared, skip hard loading of that area. These are general tips, not treatment:</div>'+FAQ[P.p];
+}
+h+='<ul><li><b>Build slowly:</b> raise your weekly total by no more than about 10% at a time, and keep one easy day.</li><li><b>Heat:</b> in the UAE, train early or late, and drink plenty.</li></ul>';
+bot(h);
+bot('Want to change something or ask another question?');
+opts([['New plan',function(){startPlan()},1],['Ask something else',function(){menu()}]]);
+}
+form.addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';user(t);guess(t)});
+bot(FAQ.hi);menu();
+})();
+</script>
+</section>
 <section aria-labelledby="fit">
 <h2 class="wu-h2" id="fit">&#128170; Fitness tips for tennis players</h2>
 <p class="wu-sub">Tennis mixes short sprints, quick changes of direction and long points, so fitness for it is a blend of legs, core, shoulders and stamina. These are general tips for recreational players, not a personal training plan.</p>
