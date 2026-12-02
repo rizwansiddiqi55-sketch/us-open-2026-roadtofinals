@@ -58,6 +58,9 @@ main.wide{max-width:1000px}
 .cc-f input{flex:1;min-width:0;font:16px Georgia,serif;padding:9px 12px;border-radius:999px;border:2px solid rgba(128,128,128,.5);background:var(--bg);color:var(--ink)}
 .cc-f button{font:600 15px Oswald,Arial,sans-serif;letter-spacing:.5px;border:0;border-radius:999px;background:#1f6feb;color:#fff;padding:0 18px;cursor:pointer}
 .cc-n{font-size:12.5px;color:var(--mut);padding:0 14px 12px}
+#ccPrint{display:none}
+@media print{body>*:not(#ccPrint){display:none!important}#ccPrint{display:block!important;color:#000;background:#fff;font:14pt/1.5 Georgia,serif;padding:0}#ccPrint h1{font:700 26pt Oswald,Arial,sans-serif;margin:0 0 4pt}#ccPrint h4{font:700 16pt Oswald,Arial,sans-serif;margin:12pt 0 4pt}#ccPrint .cc-warn{border-left:4pt solid #000;padding:4pt 8pt;margin:8pt 0}#ccPrint a{color:#000;text-decoration:none}#ccPrint .pf{margin-top:16pt;font-size:10pt}}
+
 </style>
 <div class="cc">
 <div class="cc-h"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="40" height="34" rx="12" fill="#D4E34A"/><rect x="18" y="22" width="28" height="18" rx="8" fill="#0F2350"/><circle cx="26" cy="31" r="4" fill="#7ed957"/><circle cx="38" cy="31" r="4" fill="#7ed957"/><rect x="26" y="43" width="12" height="3" rx="1.5" fill="#0F2350"/><rect x="30.5" y="6" width="3" height="10" fill="#D4E34A"/><circle cx="32" cy="6" r="4" fill="#ef6c2f"/><rect x="6" y="28" width="6" height="12" rx="3" fill="#1f6feb"/><rect x="52" y="28" width="6" height="12" rx="3" fill="#1f6feb"/><rect x="20" y="52" width="24" height="8" rx="4" fill="#1f6feb"/></svg><div><h2 id="coachT">TennisByte Fitness Coach</h2><p>Free and instant. Ask a question or build a plan. No sign-up, nothing is saved or sent anywhere.</p></div></div>
@@ -71,9 +74,9 @@ main.wide{max-width:1000px}
 var log=document.getElementById('ccLog'),qs=document.getElementById('ccQ'),form=document.getElementById('ccF'),inp=document.getElementById('ccI');
 function el(c,h){var d=document.createElement('div');d.className=c;if(h!=null)d.innerHTML=h;return d}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function bot(h){log.appendChild(el('cc-b',h));log.scrollTop=log.scrollHeight}
+function bot(h){var d=el('cc-b',h);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 function user(t){var d=el('cc-u');d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
-function opts(list){qs.innerHTML='';list.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];if(o[2])b.className='pri';b.onclick=function(){user(o[0]);o[1]()};qs.appendChild(b)})}
+function opts(list){qs.innerHTML='';list.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];if(o[2]===1)b.className='pri';b.onclick=function(){if(o[2]!==2)user(o[0]);o[1]()};qs.appendChild(b)})}
 var TOPICS=[['Build my plan',function(){startPlan()},1],['How long to warm up?',function(){ans('warm')}],['What to eat before a match?',function(){ans('eat')}],['Avoid tennis elbow',function(){ans('elbow')}],['Playing in the UAE heat',function(){ans('heat')}],['Recovery and sleep',function(){ans('rest')}]];
 function menu(){opts(TOPICS)}
 var FAQ={
@@ -104,6 +107,30 @@ function ask2(){bot('What is your <b>main goal</b>?');opts([['Stamina',function(
 function ask3(){bot('How many days a week can you train (not counting rest)?');opts([['2 days',function(){P.d=2;ask4()}],['3 days',function(){P.d=3;ask4()}],['4 days',function(){P.d=4;ask4()}],['5 days',function(){P.d=5;ask4()}]])}
 function ask4(){bot('Do you have any <b>pain or a past injury</b> right now?');opts([['No',function(){P.p='none';plan()}],['Shoulder',function(){P.p='shoulder';plan()}],['Elbow or wrist',function(){P.p='elbow';plan()}],['Knee',function(){P.p='knee';plan()}],['Ankle or foot',function(){P.p='ankle';plan()}],['Lower back',function(){P.p='back';plan()}]])}
 var LVN=['beginner','intermediate','advanced'],GN={stamina:'stamina',strength:'strength',speed:'speed and footwork',injury:'avoiding injuries',all:'all-round fitness',match:'match preparation'};
+
+function walk(n){var out='',cur='';function flush(){if(cur.trim())out+=cur.trim()+'\n';cur=''}
+ n.childNodes.forEach(function(c){
+  if(c.nodeType===3){cur+=c.nodeValue;return}
+  var t=c.tagName;
+  if(t==='UL'){flush();c.querySelectorAll('li').forEach(function(li){out+='• '+li.textContent.replace(/\s+/g,' ').trim()+'\n'});out+='\n'}
+  else if(t==='H4'){flush();out+='\n'+c.textContent.trim().toUpperCase()+'\n'}
+  else if(t==='P'||t==='DIV'){flush();out+=c.textContent.replace(/\s+/g,' ').trim()+'\n\n'}
+  else cur+=c.textContent});
+ flush();return out}
+function planText(pm){var d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ return 'TENNISBYTE FITNESS PLAN\n'+d+'\n'+walk(pm).replace(/\(see (it|them) here\)/g,'(see the Fitness page on TennisByte)').replace(/\n{3,}/g,'\n\n').trim()+'\n\nGeneral fitness information, not medical advice. See a doctor or physio if you have pain or a medical condition.\nMade with the free Fitness Coach: https://tennisbyte.com/warm-up\n'}
+function note(t){bot('<i>'+t+'</i>')}
+function doDownload(pm){try{var b=new Blob([planText(pm)],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tennisbyte-fitness-plan.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);note('Your plan is downloading as tennisbyte-fitness-plan.txt.')}catch(e){note('Download is not available in this browser. Try &ldquo;Copy text&rdquo; instead.')}}
+function doCopy(pm){var t=planText(pm);function fb(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();note(ok?'Plan copied. You can paste it into Notes or a message.':'Could not copy automatically. Please use &ldquo;Download text file&rdquo; instead.')}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){note('Plan copied. You can paste it into Notes or a message.')},fb)}else fb()}
+function doShare(pm){window.open('https://wa.me/?text='+encodeURIComponent(planText(pm)),'_blank','noopener');note('Opening WhatsApp. Nothing is sent until you choose a chat and press send.')}
+function doPrint(pm){var old=document.getElementById('ccPrint');if(old)old.remove();var d=document.createElement('div');d.id='ccPrint';
+ var h=document.createElement('h1');h.textContent='TennisByte Fitness Plan';d.appendChild(h);
+ var dt=document.createElement('p');dt.textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});d.appendChild(dt);
+ var body=document.createElement('div');body.innerHTML=pm.innerHTML.replace(/\(<a [^>]*>see (it|them) here<\/a>\)/g,'(see the Fitness page on TennisByte)');d.appendChild(body);
+ var f=document.createElement('p');f.className='pf';f.textContent='General fitness information, not medical advice. See a doctor or physio if you have pain or a medical condition. Made with the free Fitness Coach: https://tennisbyte.com/warm-up';d.appendChild(f);
+ document.body.appendChild(d);setTimeout(function(){window.print()},60)}
+window.addEventListener('afterprint',function(){var x=document.getElementById('ccPrint');if(x)x.remove()});
 function plan(){
 var S=[2,3,3][P.lv],R=[6,8,10][P.lv],C=['20&ndash;30','30&ndash;40','40&ndash;45'][P.lv],h='';
 var X={leg:'Leg strength: squats, lunges, step-ups, calf raises ('+S+' sets of 8&ndash;10)',up:'Shoulders and arms: band external rotations, rows, push-ups, wrist curls and extensions ('+S+' sets of 10)',core:'Core and balance: planks, side planks, single-leg balance ('+S+' rounds of 30&ndash;40 s)',card:'Easy cardio, '+C+' min (jog, bike or swim), then stretching',intv:'Intervals: 20 s hard / 40 s easy, '+R+' rounds, after a warm-up',foot:'Footwork: ladder, side shuffles, split steps, cone sprints, about 10 min of good-quality work',ten:'Tennis: drills or match play (use your full warm-up)',mob:'Mobility and stretching, 20 min, plus a gentle walk'};
@@ -119,9 +146,9 @@ if(P.p!=='none'){
  h+='<div class="cc-warn"><b>You mentioned '+PN[P.p]+' pain.</b> Please see a doctor or physiotherapist before starting, especially if the pain is sharp, there is swelling or numbness, or it lasts for days. Until you are cleared, skip hard loading of that area. These are general tips, not treatment:</div>'+FAQ[P.p];
 }
 h+='<ul><li><b>Build slowly:</b> raise your weekly total by no more than about 10% at a time, and keep one easy day.</li><li><b>Heat:</b> in the UAE, train early or late, and drink plenty.</li></ul>';
-bot(h);
-bot('Want to change something or ask another question?');
-opts([['New plan',function(){startPlan()},1],['Ask something else',function(){menu()}]]);
+var pm=bot(h);
+bot('Want to <b>save</b> this plan, change it, or ask something else?');
+opts([['Print / Save as PDF',function(){doPrint(pm)},2],['Download text file',function(){doDownload(pm)},2],['Copy text',function(){doCopy(pm)},2],['Share on WhatsApp',function(){doShare(pm)},2],['New plan',function(){startPlan()},1],['Ask something else',function(){menu()}]]);
 }
 form.addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';user(t);guess(t)});
 bot(FAQ.hi);menu();
