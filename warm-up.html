@@ -36,7 +36,7 @@ main.wide{max-width:1000px}
 <div class="tbnav"><div class="in"><a class="brand" href="/" aria-label="TennisByte home"><img class="tblogo" src="/icons/tennisbyte-logo-concept1-loop.png" alt="TennisByte logo" width="119" height="52"><b>Tennis<span>Byte</span>.com</b></a><nav aria-label="Site menu"><a href="/home">HOME</a><a href="/atp-finals-2026/#live" class="live">LIVE</a><a href="/atp-finals-2026/#schedule">MATCHES</a><a href="/home#tournaments">TOURNAMENTS</a><a href="/players">PLAYERS</a><a href="/rankings">RANKINGS</a><a href="/h2h">H2H</a><a href="/stats">STATS</a><a href="/news">NEWS</a><a href="/warm-up">FITNESS</a></nav><div class="tools"><button type="button" id="tbSearch" aria-label="Search"><span class="ic">&#128269;</span><span class="lb">Search</span></button><button type="button" id="tbFav" aria-label="Favourites"><span class="ic">&#11088;</span><span class="lb">Favourites</span><span class="cnt"></span></button><button type="button" id="tbTheme" aria-label="Switch to dark mode"><span class="ic">&#127769;</span><span class="lb">Dark</span></button></div></div></div><main class="wide">
 <h1>Fitness Tips &amp; Warm-Up</h1>
 <p class="wu-lead">Tennis asks for sudden sprints, stops, twists and overhead hits. A few minutes of preparation before you play and some easy stretching afterwards lowers the chance of strains and overuse injuries. This is general fitness information, not medical advice.</p>
-<nav class="fit-chips" aria-label="On this page"><a href="#coach">Ask the coach</a><a href="#fit">Fitness tips</a><a href="#b">Before you play</a><a href="#mw">Quick warm-up</a><a href="#a">After you play</a><a href="#i">Injuries</a></nav>
+<nav class="fit-chips" aria-label="On this page"><a href="#coach">Ask the coach</a><a href="#bmi">BMI calculator</a><a href="#fit">Fitness tips</a><a href="#b">Before you play</a><a href="#mw">Quick warm-up</a><a href="#a">After you play</a><a href="#i">Injuries</a></nav>
 <style>.fit-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.fit-chips a{border:2px solid #1f6feb;color:var(--ink);border-radius:999px;padding:5px 16px;text-decoration:none;font:600 15px Oswald,Arial,sans-serif;letter-spacing:.5px}.fit-chips a:hover{background:#1f6feb;color:#fff}.fit-g{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 18px}@media(min-width:760px){.fit-g{grid-template-columns:1fr 1fr}}.fit-g>div{border-radius:14px;padding:14px;border-top:6px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%)}.fit-g h3{margin:0 0 4px;font:600 19px/1.2 Oswald,Arial,sans-serif}.fit-g p{margin:0;font-size:15.5px;line-height:1.5}.fit-g ul{margin:6px 0 0 18px;padding:0;font-size:15.5px}.fit-wk{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15.5px}.fit-wk td{padding:7px 8px;border-top:1px solid rgba(128,128,128,.3)}.fit-wk td:first-child{font:700 15px Oswald,Arial,sans-serif;width:90px}</style>
 
 <section id="coach" aria-labelledby="coachT">
@@ -96,9 +96,10 @@ speed:'<b>Speed and footwork:</b> 10 minutes after a warm-up: ladder drills, sid
 stamina:'<b>Stamina:</b> build a base with 2&ndash;3 easy cardio sessions (jog, bike or swim, 20&ndash;40 min). Add one interval session: 20 seconds hard, 40 seconds easy, 8&ndash;10 rounds, to match the stop-start pattern of points.',
 strength:'<b>Strength:</b> legs (squats, lunges, step-ups, calf raises), core (planks, side planks), and shoulders and forearms (band external rotations, rows, wrist curls) twice a week. Start with body weight or light loads.',
 match:'<b>Before a match:</b> do not try new exercises in the last two days, sleep well, eat carbohydrate 2&ndash;3 hours before, drink steadily, and do your 8&ndash;10 minute dynamic warm-up. A quick on-court routine (groundstrokes, volleys, overheads, serves, returns) comes after that.',
+bmi:'<b>BMI:</b> use the <a href="#bmi">BMI calculator</a> on this page. It shows your BMI on a colour scale and the healthy weight range for your height. BMI is only a screening number: it cannot tell muscle from fat.',
 hi:'Hi! I can build a weekly plan or answer quick questions about warm-ups, food, heat, recovery, injuries, shoes and training. What would you like?'
 };
-var KEYS=[['warm',/warm|before (you )?play|dynamic/],['after',/after (you )?play|stretch|cool ?down|static/],['eat',/\b(eat|eating|ate)\b|food|diet|nutrition|carb|protein|snack|drink|water|hydrat|electrolyte/],['elbow',/elbow|forearm|wrist/],['shoulder',/shoulder|rotator|serve|serving/],['knee',/knee/],['ankle',/ankle|sprain/],['back',/\bback\b|spine|lumbar/],['heat',/\bheat|\bhot\b|summer|\bsun\b|sunscreen|\buae\b|dubai|abu dhabi|humid|\bcap\b/],['rest',/\brest\b|sleep|recover|\bsore|tired|fatigue/],['often',/often|week|schedule|frequency|how many|how much/],['shoes',/shoe|trainer|kit|string|grip|racket|racquet/],['speed',/speed|footwork|agility|fast|quick|move|movement/],['stamina',/stamina|cardio|endurance|\bfit(ness)?\b|\brun|\bjog|breath/],['strength',/strength|gym|weight|muscle|squat|core|plank/],['match',/match|tournament|competition|game day/],['hi',/^(hi|hello|hey|salam|assalam|hola)\b/]];
+var KEYS=[['warm',/warm|before (you )?play|dynamic/],['after',/after (you )?play|stretch|cool ?down|static/],['eat',/\b(eat|eating|ate)\b|food|diet|nutrition|carb|protein|snack|drink|water|hydrat|electrolyte/],['elbow',/elbow|forearm|wrist/],['shoulder',/shoulder|rotator|serve|serving/],['knee',/knee/],['ankle',/ankle|sprain/],['back',/\bback\b|spine|lumbar/],['heat',/\bheat|\bhot\b|summer|\bsun\b|sunscreen|\buae\b|dubai|abu dhabi|humid|\bcap\b/],['rest',/\brest\b|sleep|recover|\bsore|tired|fatigue/],['often',/often|week|schedule|frequency|how many|how much/],['shoes',/shoe|trainer|kit|string|grip|racket|racquet/],['speed',/speed|footwork|agility|fast|quick|move|movement/],['stamina',/stamina|cardio|endurance|\bfit(ness)?\b|\brun|\bjog|breath/],['strength',/strength|gym|weight|muscle|squat|core|plank/],['match',/match|tournament|competition|game day/],['bmi',/\bbmi\b|body mass|\boverweight\b|\bunderweight\b|lose weight|weight loss/],['hi',/^(hi|hello|hey|salam|assalam|hola)\b/]];
 function ans(k){bot(FAQ[k]);menu()}
 function guess(t){t=t.toLowerCase();if(/plan|program|routine|schedule me|build/.test(t)){startPlan();return}for(var i=0;i<KEYS.length;i++)if(KEYS[i][1].test(t)){ans(KEYS[i][0]);return}bot('I can only help with tennis fitness, warm-ups, recovery, food and drink, heat and injury prevention. Try one of the buttons, or ask something like &ldquo;how long should I warm up?&rdquo;.');menu()}
 var P={};
@@ -152,6 +153,74 @@ opts([['Print / Save as PDF',function(){doPrint(pm)},2],['Download text file',fu
 }
 form.addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';user(t);guess(t)});
 bot(FAQ.hi);menu();
+})();
+</script>
+</section>
+
+<section id="bmi" aria-labelledby="bmiT">
+<style>
+.bm{border-radius:18px;border:2px solid #1fa35c;background:linear-gradient(180deg,rgba(31,163,92,.10),transparent 60%);padding:14px;margin:18px 0 8px}
+.bm h2{margin:0 0 4px;font:700 24px/1.2 Oswald,Arial,sans-serif}
+.bm .sub{margin:0 0 10px;font-size:15px;color:var(--mut)}
+.bm-u{display:flex;gap:8px;margin:6px 0 12px}.bm-u button{font:600 14.5px Oswald,Arial,sans-serif;letter-spacing:.5px;border:2px solid #1fa35c;background:transparent;color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}.bm-u button.on{background:#1fa35c;color:#fff}
+.bm-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:620px){.bm-g{grid-template-columns:repeat(4,1fr)}}
+.bm label{display:block;font:600 13px Oswald,Arial,sans-serif;letter-spacing:.6px;color:var(--mut);margin-bottom:2px}
+.bm input{width:100%;font:17px Georgia,serif;padding:8px 10px;border-radius:10px;border:2px solid rgba(128,128,128,.5);background:var(--bg);color:var(--ink)}
+.bm-r{display:flex;gap:6px}.bm-r>div{flex:1;min-width:0}
+.bm-go{margin-top:12px;font:700 16px Oswald,Arial,sans-serif;letter-spacing:1px;border:0;border-radius:999px;background:#1fa35c;color:#fff;padding:9px 26px;cursor:pointer}
+.bm-out{margin-top:14px}
+.bm-n{font:700 44px/1 Oswald,Arial,sans-serif}.bm-c{font:700 20px Oswald,Arial,sans-serif;margin-left:8px}
+.bm-sc{position:relative;margin:30px 0 26px}
+.bm-bar{display:flex;height:16px;border-radius:999px;overflow:hidden}.bm-bar span{display:block;height:100%}
+.bm-mk{position:absolute;top:-17px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--ink);transform:translateX(-50%);transition:left .35s}
+.bm-tk{position:absolute;top:20px;font-size:12px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.bm-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:6px}.bm-lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bm-msg{border-left:4px solid var(--k);padding:6px 10px;border-radius:6px;background:color-mix(in srgb,var(--k) 12%,transparent);margin:10px 0;font-size:15.5px}
+.bm-err{color:#d6336c;font-weight:700;margin-top:10px}
+.bm-note{font-size:13.5px;color:var(--mut);margin:8px 0 0;line-height:1.45}
+</style>
+<div class="bm">
+<h2 id="bmiT">&#9878;&#65039; BMI calculator</h2>
+<p class="sub">Body mass index (BMI) compares your weight with your height. It is a quick screening number, not a measure of fitness. Nothing you type is saved or sent anywhere.</p>
+<div class="bm-u" role="group" aria-label="Units"><button type="button" id="bmM" class="on">Metric (kg, cm)</button><button type="button" id="bmI">US (lb, ft/in)</button></div>
+<form id="bmF" autocomplete="off" novalidate>
+<div class="bm-g">
+<div><label for="bmA">AGE (YEARS)</label><input id="bmA" type="number" inputmode="numeric" min="2" max="110" placeholder="e.g. 28"></div>
+<div id="bmHm"><label for="bmH">HEIGHT (CM)</label><input id="bmH" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 175"></div>
+<div id="bmHi" hidden><label>HEIGHT</label><div class="bm-r"><div><input id="bmFt" type="number" inputmode="numeric" placeholder="ft" aria-label="Feet"></div><div><input id="bmIn" type="number" inputmode="decimal" placeholder="in" aria-label="Inches"></div></div></div>
+<div><label for="bmW" id="bmWl">WEIGHT (KG)</label><input id="bmW" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 70"></div>
+</div>
+<button class="bm-go" type="submit">CALCULATE</button>
+</form>
+<div id="bmOut" class="bm-out" aria-live="polite"></div>
+<p class="bm-note">BMI does not separate muscle from fat, so a muscular, fit player can score as &ldquo;overweight&rdquo;. It also ignores age, sex and where body fat sits. For adults only (18+). It is not a diagnosis: for advice about weight or health, talk to a doctor or dietitian.</p>
+</div>
+<script>
+(function(){
+var U='m',$=function(i){return document.getElementById(i)};
+function setU(u){U=u;$('bmM').className=u==='m'?'on':'';$('bmI').className=u==='i'?'on':'';$('bmHm').hidden=u!=='m';$('bmHi').hidden=u!=='i';$('bmWl').textContent=u==='m'?'WEIGHT (KG)':'WEIGHT (LB)';$('bmW').placeholder=u==='m'?'e.g. 70':'e.g. 154';$('bmOut').innerHTML=''}
+$('bmM').onclick=function(){setU('m')};$('bmI').onclick=function(){setU('i')};
+var CATS=[[18.5,'Underweight','#1f6feb','Your BMI is below the usual healthy range. If this is unexpected, or you feel tired, dizzy or unwell, speak to a doctor. If you train a lot, make sure you eat enough to fuel it.'],[25,'Healthy range','#1fa35c','Your BMI is in the usual healthy range for adults. Keep a balance of training, good food, sleep and rest.'],[30,'Overweight','#ef6c2f','Your BMI is above the usual healthy range. For many people, regular activity, sensible portions and good sleep help. If you are muscular, BMI may overstate your weight.'],[999,'Obese range','#d6336c','Your BMI is in the range linked with higher health risks. A doctor or dietitian can give safe, personal advice. Build up exercise gradually.']];
+function fmt(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+function err(t){$('bmOut').innerHTML='<p class="bm-err" role="alert">'+t+'</p>'}
+$('bmF').addEventListener('submit',function(e){e.preventDefault();
+ var age=parseFloat($('bmA').value),kg,m;
+ if(U==='m'){m=parseFloat($('bmH').value)/100;kg=parseFloat($('bmW').value)}
+ else{var ft=parseFloat($('bmFt').value)||0,inch=parseFloat($('bmIn').value)||0;m=(ft*12+inch)*0.0254;kg=parseFloat($('bmW').value)*0.45359237}
+ if(!(age>=2&&age<=110)){return err('Please enter your age.')}
+ if(!(m>=1.0&&m<=2.5)){return err('Please enter a height between 100 and 250 cm (3 ft 3 in to 8 ft 2 in).')}
+ if(!(kg>=25&&kg<=350)){return err('Please enter a weight between 25 and 350 kg (55 to 770 lb).')}
+ if(age<18){$('bmOut').innerHTML='<div class="bm-msg" style="--k:#1f6feb"><b>BMI for children and teenagers is read differently.</b> Their healthy range depends on age and sex, so this adult scale does not apply. Ask a doctor or use a growth chart from your health service.</div>';return}
+ var b=Math.round(kg/(m*m)*10)/10,c=CATS[0];for(var i=0;i<CATS.length;i++){if(b<CATS[i][0]){c=CATS[i];break}}
+ var lo=18.5*m*m,hi=24.9*m*m,rng=U==='m'?fmt(lo,1)+' to '+fmt(hi,1)+' kg':fmt(lo/0.45359237,0)+' to '+fmt(hi/0.45359237,0)+' lb';
+ var pos=Math.max(0,Math.min(1,(b-15)/25))*100;
+ var W=[3.5,6.5,5,10].map(function(x){return x/25*100});
+ var h='<div><span class="bm-n" style="color:'+c[2]+'">'+fmt(b,1)+'</span><span class="bm-c" style="color:'+c[2]+'">'+c[1]+'</span></div>'+
+ '<div class="bm-sc" role="img" aria-label="BMI scale: your BMI is '+fmt(b,1)+', '+c[1]+'"><div class="bm-bar"><span style="width:'+W[0]+'%;background:#1f6feb"></span><span style="width:'+W[1]+'%;background:#1fa35c"></span><span style="width:'+W[2]+'%;background:#ef6c2f"></span><span style="width:'+W[3]+'%;background:#d6336c"></span></div><div class="bm-mk" style="left:'+pos+'%"></div><span class="bm-tk" style="left:0">15</span><span class="bm-tk" style="left:'+(3.5/25*100)+'%">18.5</span><span class="bm-tk" style="left:'+(10/25*100)+'%">25</span><span class="bm-tk" style="left:'+(15/25*100)+'%">30</span><span class="bm-tk" style="left:100%">40</span></div>'+
+ '<div class="bm-lg"><span><i style="background:#1f6feb"></i>Under 18.5</span><span><i style="background:#1fa35c"></i>18.5 to 24.9</span><span><i style="background:#ef6c2f"></i>25 to 29.9</span><span><i style="background:#d6336c"></i>30 and over</span></div>'+
+ '<div class="bm-msg" style="--k:'+c[2]+'">'+c[3]+'</div>'+
+ '<p class="bm-note"><b>For your height</b> the healthy-range weight (BMI 18.5 to 24.9) is about <b>'+rng+'</b>. Some health guidelines use lower cut-offs for adults of South Asian background (for example, a risk level from BMI 23), so ask your doctor what is right for you.</p>';
+ $('bmOut').innerHTML=h});
 })();
 </script>
 </section>
