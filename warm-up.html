@@ -102,8 +102,9 @@ hi:'Hi! I can build a weekly plan or answer quick questions about warm-ups, food
 var KEYS=[['warm',/warm|before (you )?play|dynamic/],['after',/after (you )?play|stretch|cool ?down|static/],['eat',/\b(eat|eating|ate)\b|food|diet|nutrition|carb|protein|snack|drink|water|hydrat|electrolyte/],['elbow',/elbow|forearm|wrist/],['shoulder',/shoulder|rotator|serve|serving/],['knee',/knee/],['ankle',/ankle|sprain/],['back',/\bback\b|spine|lumbar/],['heat',/\bheat|\bhot\b|summer|\bsun\b|sunscreen|\buae\b|dubai|abu dhabi|humid|\bcap\b/],['rest',/\brest\b|sleep|recover|\bsore|tired|fatigue/],['often',/often|week|schedule|frequency|how many|how much/],['shoes',/shoe|trainer|kit|string|grip|racket|racquet/],['speed',/speed|footwork|agility|fast|quick|move|movement/],['stamina',/stamina|cardio|endurance|\bfit(ness)?\b|\brun|\bjog|breath/],['strength',/strength|gym|weight|muscle|squat|core|plank/],['match',/match|tournament|competition|game day/],['bmi',/\bbmi\b|body mass|\boverweight\b|\bunderweight\b|lose weight|weight loss/],['hi',/^(hi|hello|hey|salam|assalam|hola)\b/]];
 function ans(k){bot(FAQ[k]);menu()}
 function guess(t){t=t.toLowerCase();if(/plan|program|routine|schedule me|build/.test(t)){startPlan();return}for(var i=0;i<KEYS.length;i++)if(KEYS[i][1].test(t)){ans(KEYS[i][0]);return}bot('I can only help with tennis fitness, warm-ups, recovery, food and drink, heat and injury prevention. Try one of the buttons, or ask something like &ldquo;how long should I warm up?&rdquo;.');menu()}
-var P={};
-function startPlan(){P={};bot('Let&rsquo;s build your plan. First, <b>what is your level?</b>');opts([['Beginner',function(){P.lv=0;ask2()}],['Intermediate',function(){P.lv=1;ask2()}],['Advanced',function(){P.lv=2;ask2()}]])}
+var P={},asking=false;
+function startPlan(){P={};asking=true;bot('Let&rsquo;s build your plan. <b>What is your name?</b> It will be printed on your plan. Type it below, or skip.');opts([['Skip',function(){asking=false;P.n='';askLevel()}]])}
+function askLevel(){bot('<b>What is your level?</b>');opts([['Beginner',function(){P.lv=0;ask2()}],['Intermediate',function(){P.lv=1;ask2()}],['Advanced',function(){P.lv=2;ask2()}]])}
 function ask2(){bot('What is your <b>main goal</b>?');opts([['Stamina',function(){P.g='stamina';ask3()}],['Strength',function(){P.g='strength';ask3()}],['Speed and footwork',function(){P.g='speed';ask3()}],['Avoid injuries',function(){P.g='injury';ask3()}],['All-round',function(){P.g='all';ask3()}],['Get ready for a match',function(){P.g='match';ask4()}]])}
 function ask3(){bot('How many days a week can you train (not counting rest)?');opts([['2 days',function(){P.d=2;ask4()}],['3 days',function(){P.d=3;ask4()}],['4 days',function(){P.d=4;ask4()}],['5 days',function(){P.d=5;ask4()}]])}
 function ask4(){bot('Do you have any <b>pain or a past injury</b> right now?');opts([['No',function(){P.p='none';plan()}],['Shoulder',function(){P.p='shoulder';plan()}],['Elbow or wrist',function(){P.p='elbow';plan()}],['Knee',function(){P.p='knee';plan()}],['Ankle or foot',function(){P.p='ankle';plan()}],['Lower back',function(){P.p='back';plan()}]])}
@@ -114,44 +115,40 @@ function walk(n){var out='',cur='';function flush(){if(cur.trim())out+=cur.trim(
   if(c.nodeType===3){cur+=c.nodeValue;return}
   var t=c.tagName;
   if(t==='UL'){flush();c.querySelectorAll('li').forEach(function(li){out+='• '+li.textContent.replace(/\s+/g,' ').trim()+'\n'});out+='\n'}
-  else if(t==='H4'){flush();out+='\n'+c.textContent.trim().toUpperCase()+'\n'}
+  else if(t==='H4'){flush();out+='\n'+c.textContent.trim()+'\n'}
   else if(t==='P'||t==='DIV'){flush();out+=c.textContent.replace(/\s+/g,' ').trim()+'\n\n'}
   else cur+=c.textContent});
  flush();return out}
 function planText(pm){var d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
- return 'TENNISBYTE FITNESS PLAN\n'+d+'\n'+walk(pm).replace(/\(see (it|them) here\)/g,'(see the Fitness page on TennisByte)').replace(/\n{3,}/g,'\n\n').trim()+'\n\nGeneral fitness information, not medical advice. See a doctor or physio if you have pain or a medical condition.\nMade with the free Fitness Coach: https://tennisbyte.com/warm-up\n'}
+ return 'TENNISBYTE FITNESS PLAN\n'+(pm.getAttribute('data-name')?'Prepared for: '+pm.getAttribute('data-name')+'\n':'')+d+'\n'+walk(pm).replace(/\(see (it|them) here\)/g,'(see the Fitness page on TennisByte)').replace(/\n{3,}/g,'\n\n').trim()+'\n\nGeneral fitness information, not medical advice. See a doctor or physio if you have pain or a medical condition.\nMade with the free Fitness Coach: https://tennisbyte.com/warm-up\n'}
 function note(t){bot('<i>'+t+'</i>')}
 function doDownload(pm){try{var b=new Blob([planText(pm)],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tennisbyte-fitness-plan.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);note('Your plan is downloading as tennisbyte-fitness-plan.txt.')}catch(e){note('Download is not available in this browser. Try &ldquo;Copy text&rdquo; instead.')}}
 function doCopy(pm){var t=planText(pm);function fb(){var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();note(ok?'Plan copied. You can paste it into Notes or a message.':'Could not copy automatically. Please use &ldquo;Download text file&rdquo; instead.')}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){note('Plan copied. You can paste it into Notes or a message.')},fb)}else fb()}
 function doShare(pm){window.open('https://wa.me/?text='+encodeURIComponent(planText(pm)),'_blank','noopener');note('Opening WhatsApp. Nothing is sent until you choose a chat and press send.')}
-function doPrint(pm){var old=document.getElementById('ccPrint');if(old)old.remove();var d=document.createElement('div');d.id='ccPrint';
- var h=document.createElement('h1');h.textContent='TennisByte Fitness Plan';d.appendChild(h);
- var dt=document.createElement('p');dt.textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});d.appendChild(dt);
- var body=document.createElement('div');body.innerHTML=pm.innerHTML.replace(/\(<a [^>]*>see (it|them) here<\/a>\)/g,'(see the Fitness page on TennisByte)');d.appendChild(body);
- var f=document.createElement('p');f.className='pf';f.textContent='General fitness information, not medical advice. See a doctor or physio if you have pain or a medical condition. Made with the free Fitness Coach: https://tennisbyte.com/warm-up';d.appendChild(f);
- document.body.appendChild(d);setTimeout(function(){window.print()},60)}
+window.tbPrintDoc=function(title,html,foot){var old=document.getElementById('ccPrint');if(old)old.remove();var d=document.createElement('div');d.id='ccPrint';var h=document.createElement('h1');h.textContent=title;d.appendChild(h);var dt=document.createElement('p');dt.textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});d.appendChild(dt);var body=document.createElement('div');body.innerHTML=html;d.appendChild(body);var f=document.createElement('p');f.className='pf';f.textContent=foot;d.appendChild(f);document.body.appendChild(d);setTimeout(function(){window.print()},60)};
+function doPrint(pm){var nm=pm.getAttribute('data-name')||'';var html=(nm?'<p><b>Prepared for '+esc(nm)+'</b></p>':'')+pm.innerHTML.replace(/\(<a [^>]*>see (it|them) here<\/a>\)/g,'(see the Fitness page on TennisByte)');window.tbPrintDoc('TennisByte Fitness Plan',html,'General fitness information, not medical advice. See a doctor or physio if you have pain or a medical condition. Made with the free Fitness Coach: https://tennisbyte.com/warm-up')}
 window.addEventListener('afterprint',function(){var x=document.getElementById('ccPrint');if(x)x.remove()});
 function plan(){
 var S=[2,3,3][P.lv],R=[6,8,10][P.lv],C=['20&ndash;30','30&ndash;40','40&ndash;45'][P.lv],h='';
 var X={leg:'Leg strength: squats, lunges, step-ups, calf raises ('+S+' sets of 8&ndash;10)',up:'Shoulders and arms: band external rotations, rows, push-ups, wrist curls and extensions ('+S+' sets of 10)',core:'Core and balance: planks, side planks, single-leg balance ('+S+' rounds of 30&ndash;40 s)',card:'Easy cardio, '+C+' min (jog, bike or swim), then stretching',intv:'Intervals: 20 s hard / 40 s easy, '+R+' rounds, after a warm-up',foot:'Footwork: ladder, side shuffles, split steps, cone sprints, about 10 min of good-quality work',ten:'Tennis: drills or match play (use your full warm-up)',mob:'Mobility and stretching, 20 min, plus a gentle walk'};
 var POOL={stamina:['card','intv','ten','leg','core','foot'],strength:['leg','up','core','ten','card','mob'],speed:['foot','leg','ten','intv','core','card'],injury:['leg','up','mob','ten','card','core'],all:['leg','card','ten','up','intv','core']};
 if(P.g==='match'){
- h='<h4>Match preparation</h4><ul><li><b>2&ndash;3 days before:</b> your last proper session. Keep it normal, not harder.</li><li><b>1 day before:</b> light only: short hit, easy mobility, no new exercises.</li><li><b>Sleep:</b> aim for 7&ndash;9 hours, especially the night before.</li><li><b>Food and drink:</b> carbohydrate with a little protein 2&ndash;3 hours before, steady water, electrolytes if it is hot.</li><li><b>On the day:</b> do the 8&ndash;10 min dynamic warm-up (<a href="#b">see it here</a>), then a quick on-court routine. Stretch afterwards (<a href="#a">see it here</a>).</li></ul>';
+ h='<h4>Match preparation'+(P.n?' for '+esc(P.n):'')+'</h4><ul><li><b>2&ndash;3 days before:</b> your last proper session. Keep it normal, not harder.</li><li><b>1 day before:</b> light only: short hit, easy mobility, no new exercises.</li><li><b>Sleep:</b> aim for 7&ndash;9 hours, especially the night before.</li><li><b>Food and drink:</b> carbohydrate with a little protein 2&ndash;3 hours before, steady water, electrolytes if it is hot.</li><li><b>On the day:</b> do the 8&ndash;10 min dynamic warm-up (<a href="#b">see it here</a>), then a quick on-court routine. Stretch afterwards (<a href="#a">see it here</a>).</li></ul>';
 }else{
  var pool=POOL[P.g],ses=[];for(var i=0;i<P.d;i++)ses.push('<li><b>Day '+(i+1)+':</b> '+X[pool[i]]+'</li>');
- h='<h4>Your weekly plan: '+LVN[P.lv]+', '+GN[P.g]+', '+P.d+' days a week</h4><ul>'+ses.join('')+'</ul><p>Use the other days for rest, a gentle walk or light stretching. Always do the warm-up (<a href="#b">see it here</a>) before tennis or hard sessions and the stretches (<a href="#a">see them here</a>) afterwards.</p>';
+ h='<h4>'+(P.n?'Fitness plan for '+esc(P.n)+': ':'Your weekly plan: ')+LVN[P.lv]+', '+GN[P.g]+', '+P.d+' days a week</h4><ul>'+ses.join('')+'</ul><p>Use the other days for rest, a gentle walk or light stretching. Always do the warm-up (<a href="#b">see it here</a>) before tennis or hard sessions and the stretches (<a href="#a">see them here</a>) afterwards.</p>';
 }
 if(P.p!=='none'){
  var PN={shoulder:'shoulder',elbow:'elbow or wrist',knee:'knee',ankle:'ankle or foot',back:'lower back'};
  h+='<div class="cc-warn"><b>You mentioned '+PN[P.p]+' pain.</b> Please see a doctor or physiotherapist before starting, especially if the pain is sharp, there is swelling or numbness, or it lasts for days. Until you are cleared, skip hard loading of that area. These are general tips, not treatment:</div>'+FAQ[P.p];
 }
 h+='<ul><li><b>Build slowly:</b> raise your weekly total by no more than about 10% at a time, and keep one easy day.</li><li><b>Heat:</b> in the UAE, train early or late, and drink plenty.</li></ul>';
-var pm=bot(h);
+var pm=bot(h);pm.setAttribute('data-name',P.n||'');
 bot('Want to <b>save</b> this plan, change it, or ask something else?');
 opts([['Print / Save as PDF',function(){doPrint(pm)},2],['Download text file',function(){doDownload(pm)},2],['Copy text',function(){doCopy(pm)},2],['Share on WhatsApp',function(){doShare(pm)},2],['New plan',function(){startPlan()},1],['Ask something else',function(){menu()}]]);
 }
-form.addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';user(t);guess(t)});
+form.addEventListener('submit',function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value='';user(t);if(asking){asking=false;P.n=t.replace(/[<>"&]/g,'').replace(/\s+/g,' ').slice(0,40).trim();bot('Nice to meet you'+(P.n?', <b>'+esc(P.n)+'</b>':'')+'!');askLevel();return}guess(t)});
 bot(FAQ.hi);menu();
 })();
 </script>
@@ -166,6 +163,7 @@ bot(FAQ.hi);menu();
 .bm-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:620px){.bm-g{grid-template-columns:repeat(4,1fr)}}
 .bm label{display:block;font:600 13px Oswald,Arial,sans-serif;letter-spacing:.6px;color:var(--mut);margin-bottom:2px}
 .bm input{width:100%;font:17px Georgia,serif;padding:8px 10px;border-radius:10px;border:2px solid rgba(128,128,128,.5);background:var(--bg);color:var(--ink)}
+.bm-nm{grid-column:1/-1}.bm-ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bm-ex button{font:600 14.5px Oswald,Arial,sans-serif;letter-spacing:.4px;border:2px solid #1fa35c;background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}.bm-ex button:hover{background:#1fa35c;color:#fff}.bm-ti{font:700 20px Oswald,Arial,sans-serif;margin-bottom:4px}
 .bm-r{display:flex;gap:6px}.bm-r>div{flex:1;min-width:0}
 .bm-go{margin-top:12px;font:700 16px Oswald,Arial,sans-serif;letter-spacing:1px;border:0;border-radius:999px;background:#1fa35c;color:#fff;padding:9px 26px;cursor:pointer}
 .bm-out{margin-top:14px}
@@ -185,6 +183,7 @@ bot(FAQ.hi);menu();
 <div class="bm-u" role="group" aria-label="Units"><button type="button" id="bmM" class="on">Metric (kg, cm)</button><button type="button" id="bmI">US (lb, ft/in)</button></div>
 <form id="bmF" autocomplete="off" novalidate>
 <div class="bm-g">
+<div class="bm-nm"><label for="bmN">YOUR NAME (FOR THE REPORT)</label><input id="bmN" type="text" maxlength="40" placeholder="optional" autocomplete="off"></div>
 <div><label for="bmA">AGE (YEARS)</label><input id="bmA" type="number" inputmode="numeric" min="2" max="110" placeholder="e.g. 28"></div>
 <div id="bmHm"><label for="bmH">HEIGHT (CM)</label><input id="bmH" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 175"></div>
 <div id="bmHi" hidden><label>HEIGHT</label><div class="bm-r"><div><input id="bmFt" type="number" inputmode="numeric" placeholder="ft" aria-label="Feet"></div><div><input id="bmIn" type="number" inputmode="decimal" placeholder="in" aria-label="Inches"></div></div></div>
@@ -201,6 +200,8 @@ var U='m',$=function(i){return document.getElementById(i)};
 function setU(u){U=u;$('bmM').className=u==='m'?'on':'';$('bmI').className=u==='i'?'on':'';$('bmHm').hidden=u!=='m';$('bmHi').hidden=u!=='i';$('bmWl').textContent=u==='m'?'WEIGHT (KG)':'WEIGHT (LB)';$('bmW').placeholder=u==='m'?'e.g. 70':'e.g. 154';$('bmOut').innerHTML=''}
 $('bmM').onclick=function(){setU('m')};$('bmI').onclick=function(){setU('i')};
 var CATS=[[18.5,'Underweight','#1f6feb','Your BMI is below the usual healthy range. If this is unexpected, or you feel tired, dizzy or unwell, speak to a doctor. If you train a lot, make sure you eat enough to fuel it.'],[25,'Healthy range','#1fa35c','Your BMI is in the usual healthy range for adults. Keep a balance of training, good food, sleep and rest.'],[30,'Overweight','#ef6c2f','Your BMI is above the usual healthy range. For many people, regular activity, sensible portions and good sleep help. If you are muscular, BMI may overstate your weight.'],[999,'Obese range','#d6336c','Your BMI is in the range linked with higher health risks. A doctor or dietitian can give safe, personal advice. Build up exercise gradually.']];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var LAST=null;
 function fmt(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
 function err(t){$('bmOut').innerHTML='<p class="bm-err" role="alert">'+t+'</p>'}
 $('bmF').addEventListener('submit',function(e){e.preventDefault();
@@ -210,17 +211,22 @@ $('bmF').addEventListener('submit',function(e){e.preventDefault();
  if(!(age>=2&&age<=110)){return err('Please enter your age.')}
  if(!(m>=1.0&&m<=2.5)){return err('Please enter a height between 100 and 250 cm (3 ft 3 in to 8 ft 2 in).')}
  if(!(kg>=25&&kg<=350)){return err('Please enter a weight between 25 and 350 kg (55 to 770 lb).')}
+ var nm=$('bmN').value.replace(/[<>"&]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
  if(age<18){$('bmOut').innerHTML='<div class="bm-msg" style="--k:#1f6feb"><b>BMI for children and teenagers is read differently.</b> Their healthy range depends on age and sex, so this adult scale does not apply. Ask a doctor or use a growth chart from your health service.</div>';return}
  var b=Math.round(kg/(m*m)*10)/10,c=CATS[0];for(var i=0;i<CATS.length;i++){if(b<CATS[i][0]){c=CATS[i];break}}
  var lo=18.5*m*m,hi=24.9*m*m,rng=U==='m'?fmt(lo,1)+' to '+fmt(hi,1)+' kg':fmt(lo/0.45359237,0)+' to '+fmt(hi/0.45359237,0)+' lb';
  var pos=Math.max(0,Math.min(1,(b-15)/25))*100;
  var W=[3.5,6.5,5,10].map(function(x){return x/25*100});
- var h='<div><span class="bm-n" style="color:'+c[2]+'">'+fmt(b,1)+'</span><span class="bm-c" style="color:'+c[2]+'">'+c[1]+'</span></div>'+
+ var ht=U==='m'?fmt(m*100,0)+' cm':(function(){var t=m/0.0254,f=Math.floor(t/12);return f+' ft '+fmt(t-f*12,0)+' in'})(),wt=U==='m'?fmt(kg,1)+' kg':fmt(kg/0.45359237,0)+' lb';
+ LAST={nm:nm,age:age,ht:ht,wt:wt,b:fmt(b,1),cat:c[1],msg:c[3],rng:rng};
+ var h=(nm?'<div class="bm-ti">BMI report for '+esc(nm)+'</div>':'')+'<div><span class="bm-n" style="color:'+c[2]+'">'+fmt(b,1)+'</span><span class="bm-c" style="color:'+c[2]+'">'+c[1]+'</span></div>'+
  '<div class="bm-sc" role="img" aria-label="BMI scale: your BMI is '+fmt(b,1)+', '+c[1]+'"><div class="bm-bar"><span style="width:'+W[0]+'%;background:#1f6feb"></span><span style="width:'+W[1]+'%;background:#1fa35c"></span><span style="width:'+W[2]+'%;background:#ef6c2f"></span><span style="width:'+W[3]+'%;background:#d6336c"></span></div><div class="bm-mk" style="left:'+pos+'%"></div><span class="bm-tk" style="left:0">15</span><span class="bm-tk" style="left:'+(3.5/25*100)+'%">18.5</span><span class="bm-tk" style="left:'+(10/25*100)+'%">25</span><span class="bm-tk" style="left:'+(15/25*100)+'%">30</span><span class="bm-tk" style="left:100%">40</span></div>'+
  '<div class="bm-lg"><span><i style="background:#1f6feb"></i>Under 18.5</span><span><i style="background:#1fa35c"></i>18.5 to 24.9</span><span><i style="background:#ef6c2f"></i>25 to 29.9</span><span><i style="background:#d6336c"></i>30 and over</span></div>'+
  '<div class="bm-msg" style="--k:'+c[2]+'">'+c[3]+'</div>'+
- '<p class="bm-note"><b>For your height</b> the healthy-range weight (BMI 18.5 to 24.9) is about <b>'+rng+'</b>. Some health guidelines use lower cut-offs for adults of South Asian background (for example, a risk level from BMI 23), so ask your doctor what is right for you.</p>';
- $('bmOut').innerHTML=h});
+ '<p class="bm-note"><b>For your height</b> the healthy-range weight (BMI 18.5 to 24.9) is about <b>'+rng+'</b>. Some health guidelines use lower cut-offs for adults of South Asian background (for example, a risk level from BMI 23), so ask your doctor what is right for you.</p><div class="bm-ex"><button type="button" id="bmPr">Print / Save as PDF</button><button type="button" id="bmDl">Download text file</button></div>';
+ $('bmOut').innerHTML=h;
+ $('bmPr').onclick=function(){var r=LAST;window.tbPrintDoc('BMI Report',(r.nm?'<p><b>Prepared for '+esc(r.nm)+'</b></p>':'')+'<ul><li><b>Age:</b> '+r.age+'</li><li><b>Height:</b> '+esc(r.ht)+'</li><li><b>Weight:</b> '+esc(r.wt)+'</li></ul><h4>BMI '+r.b+': '+r.cat+'</h4><p>'+r.msg+'</p><p><b>Healthy-range weight for your height</b> (BMI 18.5 to 24.9): about '+r.rng+'.</p><p>Scale: under 18.5 underweight; 18.5 to 24.9 healthy range; 25 to 29.9 overweight; 30 and over obese range.</p>','BMI does not separate muscle from fat and is not a diagnosis. For adults 18+. Talk to a doctor or dietitian for advice. Made with the free BMI calculator: https://tennisbyte.com/warm-up#bmi')};
+ $('bmDl').onclick=function(){var r=LAST,t='TENNISBYTE BMI REPORT\n'+(r.nm?'Prepared for: '+r.nm+'\n':'')+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'\n\nAge: '+r.age+'\nHeight: '+r.ht+'\nWeight: '+r.wt+'\n\nBMI: '+r.b+' ('+r.cat+')\n'+r.msg+'\nHealthy-range weight for your height (BMI 18.5 to 24.9): about '+r.rng+'.\n\nBMI does not separate muscle from fat and is not a diagnosis. For adults 18+. Talk to a doctor or dietitian for advice.\nMade with the free BMI calculator: https://tennisbyte.com/warm-up#bmi\n';try{var bl=new Blob([t],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='tennisbyte-bmi-report.txt';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}}});
 })();
 </script>
 </section>
