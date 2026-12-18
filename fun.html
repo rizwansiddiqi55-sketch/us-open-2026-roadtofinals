@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tennis Fun Zone &middot; TennisByte</title><meta name="description" content="Play a daily tennis quiz, find your tennis style and learn tennis scoring by playing points."><link rel="canonical" href="/fun">
+<link rel="icon" href="/icons/atp-icon-192.png"><style>
+:root{--blue:#0F2350;--ball:#D4E34A;--ink:#14181f;--bg:#f5f5f3;--mut:#566074}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8ecf5;--bg:#0b1226;--mut:#9aa6c0}}:root[data-theme=dark]{--ink:#e8ecf5;--bg:#0b1226;--mut:#9aa6c0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,'Source Serif 4',serif}
+header{background:var(--blue);padding:18px 16px}header a{display:flex;align-items:center;gap:12px;text-decoration:none;max-width:720px;margin:0 auto}.mark{height:22px;width:auto;flex:none}header b{color:#fff;font:700 22px/1 Oswald,'Arial Narrow',Arial,sans-serif;letter-spacing:2px}header b span{color:var(--ball)}
+main{max-width:720px;margin:0 auto;padding:28px 16px 48px}h1{font:700 34px/1.15 Oswald,'Arial Narrow',Arial,sans-serif;margin:0 0 6px}
+h2{font:600 22px/1.2 Oswald,'Arial Narrow',Arial,sans-serif;margin:30px 0 6px}p,li{margin:8px 0}.upd{color:var(--mut);font-size:14px}
+a{color:#2f5fb3}@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) a{color:#8db4ff}}:where(:root[data-theme=dark]) a{color:#8db4ff}
+footer{border-top:1px solid rgba(128,128,128,.3);padding:18px 16px;text-align:center;font-size:14px;color:var(--mut)}footer a{margin:0 8px}
+</style>
+<script>try{var t=localStorage.getItem("tbTheme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/site.css"><script src="/js/site.js" defer></script>
+</head><body>
+<div class="tbnav"><div class="in"><a class="brand" href="/" aria-label="TennisByte home"><img class="tblogo" src="/icons/tennisbyte-logo-concept1-loop.png" alt="TennisByte logo" width="119" height="52"><b>Tennis<span>Byte</span>.com</b></a><nav aria-label="Site menu"><a href="/home">HOME</a><a href="/atp-finals-2026/#live" class="live">LIVE</a><a href="/atp-finals-2026/#schedule">MATCHES</a><a href="/home#tournaments">TOURNAMENTS</a><a href="/players">PLAYERS</a><a href="/rankings">RANKINGS</a><a href="/h2h">H2H</a><a href="/stats">STATS</a><a href="/news">NEWS</a><a href="/warm-up">FITNESS</a><a href="/fun">FUN</a></nav><div class="tools"><button type="button" id="tbSearch" aria-label="Search"><span class="ic">&#128269;</span><span class="lb">Search</span></button><button type="button" id="tbFav" aria-label="Favourites"><span class="ic">&#11088;</span><span class="lb">Favourites</span><span class="cnt"></span></button><button type="button" id="tbTheme" aria-label="Switch to dark mode"><span class="ic">&#127769;</span><span class="lb">Dark</span></button></div></div></div><main style="max-width:980px">
+<h1>Tennis Fun Zone</h1>
+<p class="upd">Free games for tennis fans. Nothing you do here is saved or sent anywhere, except your own best score on this device.</p>
+<style>
+.fz{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}
+.fc{border-radius:18px;padding:16px;border-top:8px solid var(--k);background:linear-gradient(180deg,color-mix(in srgb,var(--k) 12%,transparent),transparent 55%),rgba(128,128,128,.07);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.fc h2{margin:0 0 2px;font:700 26px/1.15 Oswald,Arial,sans-serif}.fc .sub{margin:0 0 10px;font-size:15px;color:var(--mut)}
+.fb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fb button,.fa button{font:600 15px Oswald,Arial,sans-serif;letter-spacing:.5px;border:2px solid var(--k);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+.fb button:hover:not(:disabled),.fa button:hover:not(:disabled){background:var(--k);color:#fff}.fb button.pri{background:var(--k);color:#fff}
+.fa{display:grid;gap:8px;margin:10px 0}.fa button{text-align:left;border-radius:12px;padding:10px 14px;font:600 16px Georgia,serif;letter-spacing:0}
+.fa button.ok{background:#1fa35c;border-color:#1fa35c;color:#fff}.fa button.no{background:#d6336c;border-color:#d6336c;color:#fff}.fa button:disabled{cursor:default;opacity:.95}
+.fq{font:600 20px/1.3 Georgia,serif;margin:8px 0}.fe{margin:6px 0;padding:8px 12px;border-left:4px solid var(--k);background:color-mix(in srgb,var(--k) 10%,transparent);border-radius:6px;font-size:15.5px}
+.fp{font:600 13px Oswald,Arial,sans-serif;letter-spacing:1px;color:var(--mut)}.fbar{height:8px;border-radius:99px;background:rgba(128,128,128,.25);overflow:hidden;margin:4px 0 8px}.fbar i{display:block;height:100%;background:var(--k);transition:width .3s}
+.big{font:700 44px/1 Oswald,Arial,sans-serif;color:var(--k)}
+.sb{width:100%;border-collapse:collapse;font-size:17px;margin:8px 0}.sb th,.sb td{padding:7px 8px;text-align:center;border-bottom:1px solid rgba(128,128,128,.3)}.sb th:first-child,.sb td:first-child{text-align:left;font-weight:700}.sb td.pt{font:700 24px Oswald,Arial,sans-serif;color:var(--k)}
+.log{max-height:150px;overflow:auto;font-size:14.5px;color:var(--mut);margin-top:6px}.log div{padding:2px 0}
+.fn{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+<div class="fz">
+
+<section class="fc" id="quiz" style="--k:#1f6feb" aria-labelledby="qT"><h2 id="qT">&#127934; Daily tennis quiz</h2><p class="sub">Five questions, a new set every day (Dubai time). Rules, courts, the 2026 season and the Gulf events.</p><div id="qBox"></div></section>
+
+<section class="fc" id="style" style="--k:#a23fe0" aria-labelledby="sT"><h2 id="sT">&#129504; What&rsquo;s your tennis style?</h2><p class="sub">Six quick questions. Find out which kind of player you are on court.</p><div id="sBox"></div></section>
+
+<section class="fc" id="score" style="--k:#1fa35c" aria-labelledby="cT"><h2 id="cT">&#128290; Learn tennis scoring by playing</h2><p class="sub">New to tennis? Tap to win points and watch love, 15, 30, 40, deuce, advantage, games, sets and tiebreaks work. Best of three sets.</p><div id="cBox"></div></section>
+
+</div>
+<p class="fn">Quiz facts about the 2026 season come from the results on this site (ESPN data). Rules and court facts are standard. Found a mistake? Tell us on the <a href="/contact">contact page</a>.</p>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function seedRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function share(txt){return {wa:function(){window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')},copy:function(cb){function fb(){var x=document.createElement('textarea');x.value=txt;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();cb(ok)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){cb(true)},fb)}else fb()}}}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ======================= 1. DAILY QUIZ ======================= */
+var Q=[
+['What does "love" mean in tennis scoring?','Zero',['Ace','Tie','One'],'Love means zero. "Love-15" is 0 points to 15.'],
+['What is the score called when both players have 40 points?','Deuce',['Love-all','Tiebreak','Match point'],'At 40-40 it is deuce. You must then win two points in a row to win the game.'],
+['On which surface is the French Open (Roland Garros) played?','Clay',['Grass','Hard court','Carpet'],'Roland Garros is the famous clay-court Grand Slam in Paris.'],
+['Which Grand Slam is played on grass?','Wimbledon',['US Open','Australian Open','Roland Garros'],'Wimbledon is the only Grand Slam played on grass.'],
+['Which city hosts the Australian Open?','Melbourne',['Sydney','Perth','Brisbane'],'The Australian Open is held at Melbourne Park.'],
+['How many Grand Slam tournaments are there each year?','4',['3','5','6'],'The four Grand Slams are the Australian Open, Roland Garros, Wimbledon and the US Open.'],
+['In which city is Wimbledon held?','London',['Manchester','Edinburgh','Oxford'],'Wimbledon is in south-west London (SW19).'],
+['How long is a tennis court from baseline to baseline?','23.77 m (78 ft)',['20 m','27 m','30 m'],'A court is 23.77 metres long. Doubles courts are wider, not longer.'],
+['How high is the net at its centre?','91.4 cm (3 ft)',['107 cm (3.5 ft)','80 cm','120 cm'],'The net is 1.07 m at the posts and sags to 91.4 cm in the middle.'],
+['At what game score is a set usually decided by a tiebreak?','6-6',['5-5','7-7','4-4'],'In most sets, a tiebreak is played at 6-6. Some tournaments use different rules for the final set.'],
+['What is a serve called when the receiver cannot touch it?','An ace',['A let','A fault','A volley'],'An ace is a serve that lands in and is not touched by the returner.'],
+['A serve touches the net and lands in the correct box. What happens?','It is a let and replayed',['It is an ace','It is a double fault','The point is lost'],'A "let" serve is replayed without penalty.'],
+['How many sets must a man win to take a Grand Slam singles match (best of five)?','3',['2','4','5'],'Men play best-of-five at Grand Slams, so winning three sets wins the match.'],
+['What colour clothing is Wimbledon famous for requiring?','White',['Green','Blue','Black'],'Wimbledon has a strict "predominantly white" dress code.'],
+['What is the least number of points needed to win a game?','4',['3','5','6'],'The points go 15, 30, 40 and game, so four points, if you lead by two.'],
+['At deuce, how many points must a player lead by to win the game?','2',['1','3','4'],'You need to win two points in a row from deuce: advantage, then game.'],
+['What is a "double fault"?','Missing both serves',['Hitting two aces','Hitting the net twice','Serving from the wrong side'],'Miss both the first and second serve and your opponent wins the point.'],
+['What is a "volley"?','Hitting the ball before it bounces',['A very high lob','A second serve','A drop shot'],'A volley is a shot played in the air before the ball bounces.'],
+['What is a "break of serve"?','Winning a game your opponent is serving',['Hitting a net cord','Breaking a racket string','A long rally'],'Breaks are hard to get, so one break often decides a set.'],
+['Which cup is the women\'s team competition equal to the Davis Cup?','Billie Jean King Cup',['Fed Cup 2.0','Hopman Cup','Laver Cup'],'The women\'s team event, once called the Fed Cup, is now the Billie Jean King Cup.'],
+['Who won the 2026 Nitto ATP Finals in Turin?','Carlos Alcaraz',['Alexander Zverev','Jannik Sinner','Ben Shelton'],'Alcaraz beat Zverev 6-2, 7-6(7) in the final on 22 November 2026.'],
+['Who won the 2026 WTA Finals in Indian Wells?','Mirra Andreeva',['Elina Svitolina','Aryna Sabalenka','Jessica Pegula'],'Andreeva beat Svitolina 7-5, 6-3 in the final.'],
+['Which country won the 2026 Davis Cup?','Italy',['Spain','Great Britain','Czech Republic'],'Italy beat Spain 2-1 in Bologna for a fourth straight title.'],
+['Who won the 2026 men\'s Wimbledon title?','Jannik Sinner',['Alexander Zverev','Carlos Alcaraz','Ben Shelton'],'Sinner beat Zverev in the 2026 Wimbledon final.'],
+['Who won the 2026 women\'s US Open?','Elena Rybakina',['Aryna Sabalenka','Coco Gauff','Iga Swiatek'],'Rybakina beat Sabalenka in the 2026 US Open final.'],
+['Who won the 2026 men\'s US Open?','Alexander Zverev',['Ben Shelton','Carlos Alcaraz','Jannik Sinner'],'Zverev beat Ben Shelton in the 2026 US Open final.'],
+['In which country is the Mubadala Abu Dhabi Open played?','United Arab Emirates',['Qatar','Saudi Arabia','Oman'],'Abu Dhabi, the UAE capital, hosts it every year.'],
+['The Dubai Duty Free Tennis Championships is usually held in which season?','Late winter (February or March)',['Summer','Autumn','December'],'It is played in February or early March, when Dubai is pleasantly cool.'],
+['How many players are on court in a doubles match?','4',['2','3','6'],'Two teams of two. Singles has one player on each side.']
+];
+var day=Math.floor((Date.now()+4*3600e3)/864e5),qState={};
+function qSet(daily){var r=seedRng(daily?day*7919+13:Math.floor(Math.random()*1e9));return shuffle(Q,r).slice(0,5).map(function(q){var opts=shuffle([q[1]].concat(q[2]),r);return {q:q[0],a:q[1],o:opts,e:q[3]}})}
+function qStart(daily){qState={set:qSet(daily),i:0,s:0,daily:daily,done:false};qShow()}
+function qHome(){var best=store('tbQuizBest'),last=store('tbQuizDay');$('qBox').innerHTML='<div class="fb"><button type="button" class="pri" id="qd">Play today\'s quiz</button><button type="button" id="qr">Random 5 questions</button></div>'+(best?'<p class="fp">YOUR BEST: '+esc(best)+' / 5'+(last==String(day)?' &middot; TODAY: '+esc(store('tbQuizToday')||'?')+' / 5':'')+'</p>':'');$('qd').onclick=function(){qStart(true)};$('qr').onclick=function(){qStart(false)}}
+function qShow(){var S=qState,c=S.set[S.i];if(!c)return qEnd();
+ $('qBox').innerHTML='<div class="fp">QUESTION '+(S.i+1)+' OF 5 &middot; SCORE '+S.s+'</div><div class="fbar"><i style="width:'+(S.i/5*100)+'%"></i></div><div class="fq">'+esc(c.q)+'</div><div class="fa" id="qA"></div><div id="qE"></div>';
+ var A=$('qA');c.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=function(){qAns(b,o,c)};A.appendChild(b)})}
+function qAns(btn,o,c){var S=qState;[].forEach.call($('qA').children,function(b){b.disabled=true;if(b.textContent===c.a)b.className='ok'});var ok=o===c.a;if(ok)S.s++;else btn.className='no';
+ $('qE').innerHTML='<div class="fe"><b>'+(ok?'Correct! ':'Not quite. ')+'</b>'+esc(c.e)+'</div><div class="fb"><button type="button" class="pri" id="qn">'+(S.i<4?'Next question':'See my score')+'</button></div>';$('qn').onclick=function(){S.i++;qShow()}}
+function qEnd(){var S=qState,s=S.s,msg=['Warm-up needed! Try again.','A decent start.','Getting there.','Solid rally.','Great, nearly perfect!','Champion! A perfect 5 out of 5.'][s];
+ var b=parseInt(store('tbQuizBest')||'0',10);if(s>b)store('tbQuizBest',String(s));if(S.daily){store('tbQuizDay',String(day));store('tbQuizToday',String(s))}
+ var t='I scored '+s+'/5 on the '+(S.daily?'daily ':'')+'TennisByte tennis quiz! Can you beat me? https://tennisbyte.com/fun#quiz';
+ $('qBox').innerHTML='<div class="big">'+s+' / 5</div><p>'+msg+'</p><div class="fb"><button type="button" class="pri" id="qw">Share on WhatsApp</button><button type="button" id="qc">Copy result</button><button type="button" id="qa">Play again</button></div><p class="fp" id="qm"></p>';
+ var sh=share(t);$('qw').onclick=sh.wa;$('qc').onclick=function(){sh.copy(function(ok){$('qm').textContent=ok?'Copied. You can paste it anywhere.':'Could not copy automatically.'})};$('qa').onclick=qHome}
+qHome();
+
+/* ======================= 2. TENNIS STYLE QUIZ ======================= */
+var SQ=[
+['Your favourite way to win a point is…',[['Outlast them from the back of the court','B'],['A huge serve or a big forehand','A'],['Charge the net and finish with a volley','V'],['Mix it up and surprise them','M'],['Chase every ball and wait for the error','C']]],
+['When you are nervous, you…',[['Keep the ball in play','B'],['Go for a big shot','A'],['Come to the net to end the point','V'],['Change the pace and the spin','M'],['Make them play one more ball','C']]],
+['Your ideal court is…',[['Slow clay','B'],['Fast hard court','A'],['Grass','V'],['Any surface, I adapt','M'],['One with a long rally','C']]],
+['Your best shot is…',[['Heavy topspin forehand','B'],['The serve','A'],['The volley','V'],['Drop shot or slice','M'],['The passing shot','C']]],
+['Your training favourite is…',[['Long baseline rallies','B'],['Serve practice','A'],['Net and volley drills','V'],['Playing points with variety','M'],['Fitness and footwork','C']]],
+['After a match, friends say you were…',[['Rock solid','B'],['Powerful','A'],['Fearless at the net','V'],['Tricky to play against','M'],['Impossible to put away','C']]]
+];
+var SR={
+B:['The Baseliner &#129521;','You build points from the back of the court with heavy spin and patience. Your weapons are consistency and fitness.','Tip: leg strength and stamina matter most for you. Try the Fitness Coach.'],
+A:['The Power Player &#128165;','You play first-strike tennis: a big serve, a big forehand, and short points. You love ending rallies early.','Tip: protect your shoulder and elbow with band work and build serve counts slowly.'],
+V:['The Net Rusher &#127939;','You take time away from your opponent by moving forward. Quick hands and bold decisions are your style.','Tip: footwork and split-step drills will sharpen your net game.'],
+M:['The All-Courter &#127912;','You can do a bit of everything: spin, slice, angles, and net play. Opponents never know what is coming.','Tip: mix training so every part of your game stays sharp.'],
+C:['The Counter-Puncher &#128737;&#65039;','You turn defence into attack. You run down everything and make opponents hit one more ball than they want to.','Tip: stamina and recovery are your superpowers. Look after your sleep and hydration.']};
+var sState={};
+function sStart(){sState={i:0,t:{B:0,A:0,V:0,M:0,C:0}};sShow()}
+function sShow(){var S=sState,q=SQ[S.i];if(!q)return sEnd();$('sBox').innerHTML='<div class="fp">QUESTION '+(S.i+1)+' OF 6</div><div class="fbar"><i style="width:'+(S.i/6*100)+'%"></i></div><div class="fq">'+esc(q[0])+'</div><div class="fa" id="sA"></div>';var A=$('sA');q[1].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.onclick=function(){S.t[o[1]]++;S.i++;sShow()};A.appendChild(b)})}
+function sEnd(){var t=sState.t,k=Object.keys(t).sort(function(a,b){return t[b]-t[a]||(a<b?-1:1)})[0],r=SR[k],txt='My tennis style is '+r[0].replace(/&#?\w+;/g,'').trim()+'! What is yours? https://tennisbyte.com/fun#style';
+ $('sBox').innerHTML='<div class="big" style="font-size:34px">'+r[0]+'</div><p>'+r[1]+'</p><div class="fe">'+r[2]+' <a href="/warm-up#coach">Open the Fitness Coach</a></div><div class="fb"><button type="button" class="pri" id="sw">Share on WhatsApp</button><button type="button" id="sc">Copy result</button><button type="button" id="sa">Take it again</button></div><p class="fp" id="sm"></p>';
+ var sh=share(txt);$('sw').onclick=sh.wa;$('sc').onclick=function(){sh.copy(function(ok){$('sm').textContent=ok?'Copied.':'Could not copy automatically.'})};$('sa').onclick=sStart}
+$('sBox').innerHTML='<div class="fb"><button type="button" class="pri" id="ss">Start the quiz</button></div>';$('ss').onclick=sStart;
+
+/* ======================= 3. SCORING SIMULATOR ======================= */
+var M;
+function mNew(){M={g:[[],[]],p:[0,0],sets:[0,0],games:[0,0],tb:false,over:false,log:[]}}
+function ptTxt(){var a=M.p[0],b=M.p[1];if(M.tb)return [String(a),String(b)];var L=['0','15','30','40'];if(a>=3&&b>=3){if(a===b)return ['40','40'];return a>b?['AD','40']:['40','AD']}return [L[Math.min(a,3)],L[Math.min(b,3)]]}
+function mLog(t){M.log.unshift(t);if(M.log.length>40)M.log.pop()}
+function mPoint(w){if(M.over)return;var o=1-w;M.p[w]++;var a=M.p[w],b=M.p[o],name=['Player A','Player B'];
+ if(M.tb){if(a>=7&&a-b>=2){mGame(w,true);return}mLog(a+'-'+b+' in the tiebreak.');return}
+ if(a>=4&&a-b>=2){mGame(w,false);return}
+ if(a>=3&&b>=3){mLog(a===b?'Deuce.':'Advantage '+name[a>b?w:o]+'.');}else mLog(ptTxt()[0]+'-'+ptTxt()[1]+' ('+name[w]+' wins the point).')}
+function mGame(w,tb){var o=1-w,name=['Player A','Player B'];M.p=[0,0];M.games[w]++;var a=M.games[w],b=M.games[o];
+ if(tb||(a>=6&&a-b>=2)){M.sets[w]++;M.g[0].push(M.games[0]);M.g[1].push(M.games[1]);mLog('Game and SET to '+name[w]+', '+M.games[0]+'-'+M.games[1]+(tb?' (won by tiebreak)':'')+'.');M.games=[0,0];M.tb=false;if(M.sets[w]===2){M.over=true;mLog('GAME, SET, MATCH: '+name[w]+' wins '+M.g[0].map(function(x,i){return M.g[w][i]+'-'+M.g[o][i]}).join(', ')+'!');}return}
+ mLog('Game to '+name[w]+'. Games: '+M.games[0]+'-'+M.games[1]+'.');
+ if(M.games[0]===6&&M.games[1]===6){M.tb=true;mLog('6-6: time for a tiebreak (first to 7 points, win by 2).')}}
+function mDraw(){var t=ptTxt(),n=['Player A','Player B'];
+ var rows=[0,1].map(function(i){return '<tr><td>'+n[i]+'</td>'+[0,1,2].map(function(s){return '<td>'+(M.g[i][s]!=null?M.g[i][s]:(s===M.g[0].length&&!M.over?M.games[i]:'&ndash;'))+'</td>'}).join('')+'<td class="pt">'+t[i]+'</td></tr>'}).join('');
+ $('cBox').innerHTML='<table class="sb"><tr><th>Score</th><th>Set 1</th><th>Set 2</th><th>Set 3</th><th>'+(M.tb?'Tiebreak':'Game')+'</th></tr>'+rows+'</table><div class="fb"><button type="button" id="ca"'+(M.over?' disabled':'')+'>Point to A</button><button type="button" id="cb"'+(M.over?' disabled':'')+'>Point to B</button><button type="button" class="pri" id="cr"'+(M.over?' disabled':'')+'>Random point</button><button type="button" id="cx">New match</button></div><div class="log" id="cl">'+(M.log.length?M.log.map(function(l){return '<div>'+esc(l)+'</div>'}).join(''):'<div>Tap a button to play the first point. Points go 0, 15, 30, 40, then game. At 40-40 (deuce) you need two points in a row.</div>')+'</div>';
+ $('ca').onclick=function(){mPoint(0);mDraw()};$('cb').onclick=function(){mPoint(1);mDraw()};$('cr').onclick=function(){mPoint(Math.random()<.5?0:1);mDraw()};$('cx').onclick=function(){mNew();mDraw()}}
+mNew();mDraw();
+window.__fun={mNew:mNew,mPoint:mPoint,M:function(){return M},ptTxt:ptTxt,qState:function(){return qState},Q:Q};
+})();
+</script>
+</main><footer><a href="/rankings">Rankings</a><a href="/warm-up">Warm-up</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><p>&copy; 2026 Rizwan Siddiqi. An independent fan site.</p></footer></body></html>

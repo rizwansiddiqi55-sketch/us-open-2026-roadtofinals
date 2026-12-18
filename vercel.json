@@ -43,6 +43,10 @@
       }
     },
     {
+      "src": "^/fun/?$",
+      "dest": "/fun.html"
+    },
+    {
       "src": "^/season-2026/?$",
       "dest": "/season-2026.html"
     },
