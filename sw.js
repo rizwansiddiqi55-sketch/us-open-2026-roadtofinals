@@ -1,5 +1,5 @@
 // Network-first so live scores are never stale; cached copy only when offline.
-const CACHE = 'tennis-recap-v176';
+const CACHE = 'tennis-recap-v177';
 const PRECACHE = ['/', '/manifest.webmanifest', '/icons/icon-192.png'];
 
 self.addEventListener('install', e => {
