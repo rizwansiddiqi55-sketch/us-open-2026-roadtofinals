@@ -87,7 +87,7 @@ function Meter({ m }) {
   return h('div', { className: 'ut-meter' }, h('span', null, m.t < (m.tr || 0.2) ? 'Press to hit…' : 'Press now!'), h('div', { className: 'bar' }, h('u', { style: { left: (ideal * 100 - 6) + '%', width: '12%' } }), h('i', { style: { left: p * 100 + '%' } })));
 }
 function Game({ api, cfg, onExit, onOver, settings, setSettings }) {
-  const [hud, setHud] = useState({}), [banner, setBanner] = useState(null), [meter, setMeter] = useState(null), [paused, setPaused] = useState(false), [prompt, setPrompt] = useState(null), [kmh, setKmh] = useState(null);
+  const [help, setHelp] = useState(false), [tip, setTip] = useState(() => { try { return sessionStorage.getItem('ut-tip') !== '1' } catch (e) { return true } }), [hud, setHud] = useState({}), [banner, setBanner] = useState(null), [meter, setMeter] = useState(null), [paused, setPaused] = useState(false), [prompt, setPrompt] = useState(null), [kmh, setKmh] = useState(null);
   const eng = api.eng, bt = useRef(0);
   useEffect(() => {
     api.audio.init(); api.world.applyQuality(settings.quality, settings.shadows); api.audio.voiceOn = settings.voice; api.audio.setMaster(settings.master); api.audio.setCrowd(settings.crowd);
@@ -114,8 +114,12 @@ function Game({ api, cfg, onExit, onOver, settings, setSettings }) {
     h(Meter, { m: meter }),
     prompt && !meter?.on && h('div', { className: 'ut-prompt' }, 'Press SPACE / DRIVE to serve'),
     banner && h('div', { className: 'ut-banner' + (banner.win ? ' win' : '') }, h('b', null, banner.t), banner.s && h('span', null, banner.s)),
+    tip && !paused && h('div', { className: 'ut-tip' }, h('span', null, (api.input.touchEl && api.input.touchEl.style.display !== 'none' ? 'Left stick: move · DRIVE: hit (twice to serve) · tap ? for help' : 'WASD move · Space/J hit (press twice to serve) · A/D + W/S aim · Shift sprint · Esc help'), h('button', { onClick: () => { setTip(false); try { sessionStorage.setItem('ut-tip', '1') } catch (e) { } }, 'aria-label': 'Hide tip' }, '×'))),
+    h('button', { className: 'ut-icon ut-q', onClick: () => { eng.paused = true; setPaused(true); setHelp(true) }, 'aria-label': 'Help' }, '?'),
+    help && h('div', { className: 'ut-helpov' }, h(Controls, { onBack: () => setHelp(false) })),
     paused && h('div', { className: 'ut-pause' }, h('div', null, h('h2', null, 'Paused'),
       h(Btn, { kind: 'primary', onClick: () => { eng.paused = false; setPaused(false) } }, 'Resume'),
+      h(Btn, { onClick: () => setHelp(true) }, 'How to play & controls'),
       h(Seg, { label: 'Camera', value: eng.camMode, onChange: v => { eng.camMode = v; setSettings({ ...settings, camera: v }) }, options: [['broadcast', 'Broadcast'], ['low', 'Low'], ['side', 'Side'], ['top', 'Top']] }),
       h(Btn, { onClick: () => onExit() }, 'Quit to menu'), h('a', { className: 'ut-site', href: '/home' }, '‹ Back to TennisByte.com'))));
 }
@@ -158,17 +162,36 @@ function Settings({ state, setState, onBack }) {
     h('p', { className: 'ut-sub' }, 'Graphics changes apply to the next match.')));
 }
 function Controls({ onBack }) {
-  const row = (a, b, c) => h('tr', null, h('th', null, a), h('td', null, b), h('td', null, c));
-  return h(Panel, { title: 'Controls', onBack, wide: true }, h('table', { className: 'ut-ctl' }, h('tbody', null,
-    h('tr', { className: 'hd' }, h('th', null, 'Action'), h('td', null, 'Keyboard / mouse'), h('td', null, 'Gamepad · Touch')),
-    row('Move', 'W A S D', 'Left stick · on-screen stick'), row('Sprint', 'Shift', 'RT / RB · RUN button'),
-    row('Serve (toss, then hit)', 'Space (press twice, 2nd press on the glowing mark)', 'A · DRIVE (twice)'),
-    row('Topspin drive', 'Space / J / left click', 'A · DRIVE'), row('Slice', 'K / right click', 'B · SLICE'), row('Lob', 'L / middle click', 'X · LOB'), row('Drop shot', 'U / Shift+click', 'Y · DROP'), row('Power (flat) shot', 'I / mouse wheel', 'RB · POWER'),
-    row('Aim', 'Hold A/D (side) and W/S (depth) as you hit, or point the mouse', 'Stick direction while hitting'),
-    row('Volley / smash', 'Automatic: near the net or on high balls', 'Automatic'), row('Camera', 'C', 'Camera button'), row('Pause', 'Esc / P', 'II button'),
-    row('Player 2 (local)', 'Arrows · , . / ; M · Right Shift', 'Second gamepad'))),
-    h('p', { className: 'ut-sub' }, 'Tip: hit the ball with the centre of the strike zone and run to it early — timing and position decide power and accuracy. Clay is slippery and slower; grass is fast and low.'));
+  const T = (head, rows) => h('table', { className: 'ut-ctl' }, h('tbody', null, h('tr', { className: 'hd' }, head.map((x, i) => h('th', { key: i }, x))), rows.map((r, i) => h('tr', { key: i }, r.map((c, k) => k === 0 ? h('th', { key: k }, c) : h('td', { key: k }, c))))));
+  const S = (t, ...c) => h('section', { className: 'ut-how' }, h('h3', null, t), ...c);
+  return h(Panel, { title: 'How to play & controls', onBack, wide: true },
+    S('1. Serving (step by step)', h('ol', null,
+      h('li', null, 'Wait for the message “Press SPACE / DRIVE to serve”. You stand behind the baseline; the ball must land in the diagonal service box.'),
+      h('li', null, h('b', null, 'First press = toss + serve type: '), 'Space / J / I = flat (fastest), K = slice (curves wide), L = kick (high bounce, safest, best for a second serve).'),
+      h('li', null, h('b', null, 'Second press = hit. '), 'A timing bar appears. Press again when the white marker is inside the yellow zone: perfect timing gives full power and accuracy; early/late is weaker and wilder; no second press is a weak serve.'),
+      h('li', null, h('b', null, 'Aim: '), 'hold A / D (left / right) and W / S (shorter / deeper) while you press the second time, or point the mouse. Two faults in a row is a double fault; a serve that clips the net and lands in is a let (replayed).'))),
+    S('2. Playing the rally', h('ol', null,
+      h('li', null, 'Run to the ball with WASD (hold Shift to sprint; sprinting uses the STAMINA bar, which refills when you walk).'),
+      h('li', null, 'Press a shot button as the ball comes to you. You don’t have to wait until it arrives: the press is remembered for about half a second and the swing starts automatically when the ball is in range.'),
+      h('li', null, 'Forehand or backhand is chosen for you from the side the ball arrives on. Close to the net or hitting before the bounce becomes a volley; a high ball becomes a smash.'),
+      h('li', null, 'Best position: ball beside you at waist height. The closer to the sweet spot, the more power and accuracy you get; reaching or running flat out makes errors more likely.'),
+      h('li', null, 'The ball may bounce once; you can also hit it in the air. Out, in the net, or a second bounce loses the point.'))),
+    S('3. Keyboard & mouse', T(['Action', 'Keys'], [
+      ['Move', 'W A S D'], ['Sprint', 'Left Shift'],
+      ['Drive (topspin)', 'Space or J, or left click'], ['Power shot (flat, fast, riskier)', 'I, or mouse wheel up'], ['Slice (low, skids, slower)', 'K, or right click'],
+      ['Lob (over the opponent at the net)', 'L, or middle click'], ['Drop shot (short, just over the net)', 'U, or Shift + click'],
+      ['Aim the shot', 'Hold A/D (left/right) and W/S (deeper/shorter) as you hit. With a mouse: the cursor position decides direction (left/right) and depth (higher on screen = deeper)'],
+      ['Camera', 'C cycles Broadcast, Low, Side and Top'], ['Pause / menu', 'Esc or P']])),
+    S('4. Gamepad', T(['Action', 'Button'], [['Move / aim', 'Left stick'], ['Drive (topspin)', 'A / Cross'], ['Slice', 'B / Circle'], ['Lob', 'X / Square'], ['Drop shot', 'Y / Triangle'], ['Power shot', 'LB / L1'], ['Sprint', 'RT or RB / R2 or R1']])),
+    S('5. Touch (phone & tablet)', h('p', null, 'Left thumb: the on-screen stick moves your player and aims your shots. Right thumb: DRIVE (big green button), SLICE, LOB, DROP and POWER. Hold RUN to sprint. Serve with DRIVE twice, the second tap when the marker is in the yellow zone. Turn the phone sideways for the widest view.')),
+    S('6. The shots', T(['Shot', 'What it does', 'Use it when'], [
+      ['Drive', 'Heavy topspin, dips and kicks up', 'Your everyday rally shot'], ['Power', 'Flat, fastest, lowest over the net', 'You’re balanced and the ball is short'],
+      ['Slice', 'Backspin, stays low and skids', 'You’re stretched or want to change the pace'], ['Lob', 'High and deep', 'The opponent is at the net'],
+      ['Drop', 'Soft and short', 'The opponent is far behind the baseline'], ['Volley / Smash', 'Automatic near the net / on high balls', 'Take the ball early and finish the point']])),
+    S('7. Local two-player', h('p', null, 'Player 1 uses W A S D, Shift and Space / J / I / K / L / U. Player 2 uses the arrow keys, Right Shift and , . / ; M (comma = drive, period = slice, slash = lob, semicolon = drop, M = power). Gamepads work too: pad 1 is Player 1, pad 2 is Player 2. The camera stays behind Player 1.')),
+    S('8. Surfaces & weather', T(['Surface', 'Plays like'], [['Hard', 'Medium pace, true bounce'], ['Clay', 'Slower, high bounce, and you slide when you stop'], ['Grass', 'Fast, low and skiddy'], ['Rain', 'Slicker court, the ball loses a little pace'], ['Wind', 'Pushes the ball sideways, so aim a little off']])));
 }
+function HelpFab() { return null }
 
 // ---------------- app ----------------
 export function App({ api }) {

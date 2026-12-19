@@ -382,9 +382,7 @@ export class Engine {
     for (const pl of this.pl) {
       const sgn = this.end[pl.id], fwd = -sgn; let yaw = fwd > 0 ? 0 : Math.PI;
       const turn = clamp(pl.vx * sgn * -1 * 0.04, -0.5, 0.5) * 0; pl.ch.root.position.set(pl.x, 0, pl.z); pl.ch.root.rotation.y = yaw;
-      if (pl.swing && pl.swing.name === 'serve' && this.srv) pl.swing.t = this.srv.t;
       let air = 0; if (pl.swing && (pl.swing.name === 'serve' || pl.swing.name === 'smash')) { const pr = pl.swing.t / STROKES[pl.swing.name].dur; air = Math.max(0, Math.sin((pr - 0.45) * Math.PI / 0.4)) * 0.12 * (pr > 0.45 && pr < 0.85 ? 1 : 0); }
-      pl.ch.stroke && pl.swing && pl.swing.name === 'serve' && this.srv && (pl.ch.strokeT = this.srv.t);
       pl.ch.update(dt, { speed: pl.speed || 0, air, slide: pl.slideOn ? 1 : 0 });
       if (pl.swing && pl.swing.name !== 'serve' && pl.swing.side < 0 && (pl.ch.strokeName === 'forehand')) { }
     }

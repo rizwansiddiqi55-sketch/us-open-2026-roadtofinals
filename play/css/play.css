@@ -52,3 +52,8 @@ body.ut-demo .ut-screen.menu{background:linear-gradient(90deg,rgba(5,12,26,.92) 
 @media (max-height:520px) and (orientation:landscape){.ut-touch{height:170px}.ut-touch .stick{width:110px;height:110px;bottom:10px}.ut-touch .btns{transform:scale(.85);transform-origin:right bottom;bottom:6px;left:auto;width:230px}.ut-touch .b6{left:-110px}.ut-banner{top:14%}.ut-meter{bottom:70px}}
 
 .ut-site{display:inline-block;color:var(--acc);text-decoration:none;font-weight:700;font-size:.85rem;margin-bottom:6px;letter-spacing:.04em}.ut-site:hover{text-decoration:underline}.ut-pause .ut-site{text-align:center;margin-top:4px}
+
+.ut-how{margin:12px 0}.ut-how h3{margin:0 0 6px;color:var(--acc);font-size:1.02rem}.ut-how ol{margin:0;padding-left:20px}.ut-how li{margin:5px 0;line-height:1.45;font-size:.92rem}.ut-how p{font-size:.92rem;line-height:1.5;margin:.3em 0}.ut-how b{color:#fff}
+.ut-helpov{position:absolute;inset:0;z-index:6}.ut-helpov .ut-screen{background:rgba(3,8,18,.92)}
+.ut-q{position:absolute;right:112px;top:10px}.ut-tip{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);max-width:92vw;pointer-events:auto}.ut-tip span{display:flex;align-items:center;gap:10px;background:rgba(6,16,34,.88);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 16px;font-size:.82rem;font-weight:600}.ut-tip button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer}
+@media (max-width:720px){.ut-tip{bottom:230px}.ut-q{right:112px}}
