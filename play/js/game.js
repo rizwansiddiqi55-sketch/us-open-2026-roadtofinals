@@ -208,7 +208,7 @@ export class Engine {
     let maxV = pl.runSpeed * S.move; const sp = !!cmd.sprint && pl.stamina > 0.03;
     if (cmd.cap) maxV = cmd.cap * S.move; else if (sp) maxV *= 1.32;
     if (pl.swing && !pl.swing.hit) maxV *= 0.35; else if (pl.swing) maxV *= 0.6;
-    if (this.phase === 'serve' && this.serverId === p && this.srv) maxV = 0;
+    if ((this.phase === 'serve' || this.phase === 'prep') && this.serverId === p) { maxV = 0; pl.vx = pl.vz = 0; }
     let tx = cmd.x * maxV, tz = cmd.z * maxV;
     const noInput = Math.hypot(cmd.x, cmd.z) < 0.05;
     const acc = noInput ? (S.slide > 0.5 ? 4.5 : S.slide > 0.2 ? 9 : 22) : 24 * (S.slide > 0.5 ? 0.75 : 1);
