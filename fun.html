@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tennis Fun Zone &middot; TennisByte</title><meta name="description" content="Play a daily tennis quiz, find your tennis style and learn tennis scoring by playing points."><link rel="canonical" href="/fun">
+<title>Tennis Fun Zone &middot; TennisByte</title><meta name="description" content="Play tennis games (mini tennis, serve challenge, memory match, word guess), a daily tennis quiz, and learn tennis scoring."><link rel="canonical" href="/fun">
 <link rel="icon" href="/icons/atp-icon-192.png"><style>
 :root{--blue:#0F2350;--ball:#D4E34A;--ink:#14181f;--bg:#f5f5f3;--mut:#566074}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e8ecf5;--bg:#0b1226;--mut:#9aa6c0}}:root[data-theme=dark]{--ink:#e8ecf5;--bg:#0b1226;--mut:#9aa6c0}
@@ -15,7 +15,7 @@ footer{border-top:1px solid rgba(128,128,128,.3);padding:18px 16px;text-align:ce
 </head><body>
 <div class="tbnav"><div class="in"><a class="brand" href="/" aria-label="TennisByte home"><img class="tblogo" src="/icons/tennisbyte-logo-concept1-loop.png" alt="TennisByte logo" width="119" height="52"><b>Tennis<span>Byte</span>.com</b></a><nav aria-label="Site menu"><a href="/home">HOME</a><a href="/atp-finals-2026/#live" class="live">LIVE</a><a href="/atp-finals-2026/#schedule">MATCHES</a><a href="/home#tournaments">TOURNAMENTS</a><a href="/players">PLAYERS</a><a href="/rankings">RANKINGS</a><a href="/h2h">H2H</a><a href="/stats">STATS</a><a href="/news">NEWS</a><a href="/warm-up">FITNESS</a><a href="/fun">FUN</a></nav><div class="tools"><button type="button" id="tbSearch" aria-label="Search"><span class="ic">&#128269;</span><span class="lb">Search</span></button><button type="button" id="tbFav" aria-label="Favourites"><span class="ic">&#11088;</span><span class="lb">Favourites</span><span class="cnt"></span></button><button type="button" id="tbTheme" aria-label="Switch to dark mode"><span class="ic">&#127769;</span><span class="lb">Dark</span></button></div></div></div><main style="max-width:980px">
 <h1>Tennis Fun Zone</h1>
-<p class="upd">Free games for tennis fans. Nothing you do here is saved or sent anywhere, except your own best score on this device.</p>
+<p class="upd">Free tennis games and quizzes for fans. Nothing you do here is saved or sent anywhere, except your own best score on this device.</p>
 <style>
 .fz{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}
 .fc{border-radius:18px;padding:16px;border-top:8px solid var(--k);background:linear-gradient(180deg,color-mix(in srgb,var(--k) 12%,transparent),transparent 55%),rgba(128,128,128,.07);box-shadow:0 4px 14px rgba(0,0,0,.08)}
@@ -30,9 +30,32 @@ footer{border-top:1px solid rgba(128,128,128,.3);padding:18px 16px;text-align:ce
 .big{font:700 44px/1 Oswald,Arial,sans-serif;color:var(--k)}
 .sb{width:100%;border-collapse:collapse;font-size:17px;margin:8px 0}.sb th,.sb td{padding:7px 8px;text-align:center;border-bottom:1px solid rgba(128,128,128,.3)}.sb th:first-child,.sb td:first-child{text-align:left;font-weight:700}.sb td.pt{font:700 24px Oswald,Arial,sans-serif;color:var(--k)}
 .log{max-height:150px;overflow:auto;font-size:14.5px;color:var(--mut);margin-top:6px}.log div{padding:2px 0}
+
+.gscore{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font:700 18px Oswald,Arial,sans-serif;margin:6px 0}.gscore b{font-size:30px;color:var(--k)}.gscore small{font:600 13px Oswald,Arial,sans-serif;letter-spacing:1px;color:var(--mut)}
+.gwrap{position:relative;max-width:360px;margin:6px auto}#gCv{display:block;width:100%;height:auto;border-radius:14px;touch-action:none;background:#2f7d5b;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.govr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(10,20,40,.72);border-radius:14px;color:#fff;text-align:center;padding:16px}.govr.on{display:flex}.govr h3{margin:0;font:700 30px Oswald,Arial,sans-serif;color:#fff}.govr p{margin:0;font-size:16px}.govr button{font:700 17px Oswald,Arial,sans-serif;letter-spacing:.8px;border:0;border-radius:999px;background:#D4E34A;color:#0F2350;padding:9px 24px;cursor:pointer}
+.vm{position:relative;height:46px;border-radius:99px;overflow:hidden;background:linear-gradient(90deg,#d6336c 0,#d6336c 20%,#e0a800 20%,#e0a800 35%,#1fa35c 35%,#1fa35c 65%,#e0a800 65%,#e0a800 80%,#d6336c 80%);margin:12px 0}
+.vm i{position:absolute;top:-4px;width:12px;height:54px;background:#fff;border:2px solid #0F2350;border-radius:6px;transform:translateX(-50%)}
+.vres{min-height:28px;font:700 20px Oswald,Arial,sans-serif;margin:4px 0}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:10px 0}.mg button{aspect-ratio:1;border-radius:12px;border:2px solid var(--k);background:linear-gradient(135deg,var(--k),#a23fe0);color:transparent;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.mg button.f,.mg button.m{background:rgba(128,128,128,.12);color:inherit}.mg button.m{border-color:#1fa35c;background:rgba(31,163,92,.18)}
+.wg{display:grid;gap:6px;max-width:320px;margin:10px 0}.wr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.wr span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid rgba(128,128,128,.5);border-radius:8px;font:700 26px Oswald,Arial,sans-serif;text-transform:uppercase}.wr span.g{background:#1fa35c;border-color:#1fa35c;color:#fff}.wr span.y{background:#e0a800;border-color:#e0a800;color:#fff}.wr span.n{background:#666;border-color:#666;color:#fff}
+.wk{display:grid;gap:6px;max-width:420px}.wk div{display:flex;gap:5px;justify-content:center}.wk button{flex:1;min-width:0;height:44px;border-radius:8px;border:0;background:rgba(128,128,128,.25);color:var(--ink);font:700 15px Oswald,Arial,sans-serif;cursor:pointer;padding:0}.wk button.g{background:#1fa35c;color:#fff}.wk button.y{background:#e0a800;color:#fff}.wk button.n{background:#555;color:#fff}.wk button.w{flex:1.6}
 .fn{font-size:13px;color:var(--mut);margin-top:8px}
 </style>
 <div class="fz">
+
+
+<section class="fc" id="tennis" style="--k:#0d9f6e" aria-labelledby="gT"><h2 id="gT">&#127934; Mini Tennis: you v the computer</h2><p class="sub">Drag (or use the arrow keys) to move your racket at the bottom. Return the ball and win points with real tennis scoring. First to 2 games wins.</p>
+<div class="fb" id="gDiff" role="group" aria-label="Difficulty"><button type="button" data-d="0">Easy</button><button type="button" data-d="1" class="pri">Medium</button><button type="button" data-d="2">Hard</button></div>
+<div class="gscore" id="gScore" aria-live="polite"></div>
+<div class="gwrap"><canvas id="gCv" width="320" height="480" aria-label="Mini tennis court"></canvas><div class="govr" id="gOv"></div></div>
+<p class="fn" id="gMsg"></p></section>
+
+<section class="fc" id="serve" style="--k:#ef6c2f" aria-labelledby="vT"><h2 id="vT">&#128165; Serve challenge</h2><p class="sub">Tap SERVE when the ball marker is in the green zone for an ace. Ten serves. Two faults in a row is a double fault.</p><div id="vBox"></div></section>
+
+<section class="fc" id="memory" style="--k:#d6336c" aria-labelledby="mT"><h2 id="mT">&#129504; Tennis memory match</h2><p class="sub">Flip two cards at a time and find all eight pairs in the fewest moves.</p><div id="mBox"></div></section>
+
+<section class="fc" id="word" style="--k:#1f6feb" aria-labelledby="wT"><h2 id="wT">&#128288; Tennis word guess</h2><p class="sub">Guess the five-letter tennis word in six tries. Green is the right letter in the right place, yellow is in the word but elsewhere. A new word every day.</p><div id="wBox"></div></section>
 
 <section class="fc" id="quiz" style="--k:#1f6feb" aria-labelledby="qT"><h2 id="qT">&#127934; Daily tennis quiz</h2><p class="sub">Five questions, a new set every day (Dubai time). Rules, courts, the 2026 season and the Gulf events.</p><div id="qBox"></div></section>
 
@@ -141,6 +164,100 @@ function mDraw(){var t=ptTxt(),n=['Player A','Player B'];
  $('ca').onclick=function(){mPoint(0);mDraw()};$('cb').onclick=function(){mPoint(1);mDraw()};$('cr').onclick=function(){mPoint(Math.random()<.5?0:1);mDraw()};$('cx').onclick=function(){mNew();mDraw()}}
 mNew();mDraw();
 window.__fun={mNew:mNew,mPoint:mPoint,M:function(){return M},ptTxt:ptTxt,qState:function(){return qState},Q:Q};
+})();
+</script>
+
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function shareBtns(txt,box,msgEl){var a=document.createElement('div');a.className='fb';a.innerHTML='<button type="button" class="pri" data-a="w">Share on WhatsApp</button><button type="button" data-a="c">Copy result</button>';box.appendChild(a);a.onclick=function(e){var t=e.target.getAttribute&&e.target.getAttribute('data-a');if(t==='w')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');if(t==='c'){var done=function(ok){msgEl.textContent=ok?'Copied.':'Could not copy automatically.'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}else done(false)}}}
+var day=Math.floor((Date.now()+4*3600e3)/864e5);
+
+/* ===== 1. MINI TENNIS ===== */
+var W=320,H=480,cv=$('gCv'),cx=cv.getContext('2d'),G={};
+var DIFF=[{name:'Easy',cpu:105,err:34,ball:190,mist:.14},{name:'Medium',cpu:150,err:18,ball:230,mist:.09},{name:'Hard',cpu:185,err:8,ball:270,mist:.05}];
+function cpuErr(D){var e=(Math.random()*2-1)*D.err;if(Math.random()<D.mist)e+=(Math.random()<.5?-1:1)*(55+Math.random()*30);return e}
+function gNew(d){G={d:d,pts:[0,0],games:[0,0],px:W/2,tx:W/2,cx:W/2,over:false,wait:1.1,run:false,server:0,msg:'',ball:{x:W/2,y:H/2,vx:0,vy:0},hits:0};gServe()}
+function gServe(){var b=G.ball,dir=G.server===0?-1:1;b.x=W/2;b.y=H/2;b.vx=(Math.random()*2-1)*60;b.vy=dir*DIFF[G.d].ball*.8;G.wait=1.0;G.hits=0;G.cpuErr=cpuErr(DIFF[G.d])}
+function gTxt(){var a=G.pts[0],b=G.pts[1],L=['0','15','30','40'];if(a>=3&&b>=3){if(a===b)return['40','40'];return a>b?['AD','40']:['40','AD']}return[L[Math.min(a,3)],L[Math.min(b,3)]]}
+function gPoint(w){var o=1-w;G.pts[w]++;var a=G.pts[w],b=G.pts[o];if(a>=4&&a-b>=2){G.pts=[0,0];G.games[w]++;G.server=1-G.server;if(G.games[w]>=2){G.over=true;G.run=false;G.msg=w===0?'win':'lose';gOver()}}gDraw_score();if(!G.over)gServe()}
+function gOver(){var win=G.msg==='win',el=$('gOv');el.innerHTML='<h3>'+(win?'You win! \ud83c\udfc6':'Computer wins')+'</h3><p>Games '+G.games[0]+'-'+G.games[1]+' on '+DIFF[G.d].name+'</p><button type="button" id="gAgain">Play again</button>';el.className='govr on';$('gAgain').onclick=function(){el.className='govr';gStart(G.d)};if(win){var k='tbMT'+G.d,n=parseInt(store(k)||'0',10)+1;store(k,String(n));$('gMsg').textContent='Wins on '+DIFF[G.d].name+': '+n}}
+function gDraw_score(){var t=gTxt();$('gScore').innerHTML='<span><small>YOU</small> <b>'+t[0]+'</b></span><span><small>CPU</small> <b>'+t[1]+'</b></span><span><small>GAMES</small> <b>'+G.games[0]+'-'+G.games[1]+'</b></span>'}
+function gStep(dt){if(!G.run||G.over)return;var D=DIFF[G.d],b=G.ball;
+ G.px+=(G.tx-G.px)*Math.min(1,dt*18);G.px=Math.max(35,Math.min(W-35,G.px));
+ if(G.wait>0){G.wait-=dt;return}
+ // computer racket: follows the ball when it is coming, otherwise drifts to the centre
+ var target=b.vy<0?b.x+G.cpuErr:W/2,dx=target-G.cx,m=D.cpu*dt;G.cx+=Math.max(-m,Math.min(m,dx));G.cx=Math.max(35,Math.min(W-35,G.cx));
+ b.x+=b.vx*dt;b.y+=b.vy*dt;
+ if(b.x<6){b.x=6;b.vx=Math.abs(b.vx)}if(b.x>W-6){b.x=W-6;b.vx=-Math.abs(b.vx)}
+ // player racket at y=440, computer at y=40
+ if(b.vy>0&&b.y>=430&&b.y<=458&&Math.abs(b.x-G.px)<=41){var r=(b.x-G.px)/41;b.vy=-Math.min(b.vy*1.05+4,D.ball*1.9);b.vx=r*230+b.vx*.2;b.y=429;G.hits++;G.cpuErr=cpuErr(D)}
+ else if(b.vy<0&&b.y<=52&&b.y>=22&&Math.abs(b.x-G.cx)<=41){var r2=(b.x-G.cx)/41;b.vy=Math.min(Math.abs(b.vy)*1.04+4,D.ball*1.9);b.vx=r2*210+b.vx*.2;b.y=53;G.cpuErr=(Math.random()*2-1)*D.err}
+ if(b.y>H+10){gPoint(1)}else if(b.y<-10){gPoint(0)}}
+function gDraw(){cx.clearRect(0,0,W,H);cx.fillStyle='#2f7d5b';cx.fillRect(0,0,W,H);cx.fillStyle='#3d9b72';cx.fillRect(20,20,W-40,H-40);
+ cx.strokeStyle='#fff';cx.lineWidth=2;cx.strokeRect(20,20,W-40,H-40);cx.beginPath();cx.moveTo(50,20);cx.lineTo(50,H-20);cx.moveTo(W-50,20);cx.lineTo(W-50,H-20);cx.moveTo(50,H/2-90);cx.lineTo(W-50,H/2-90);cx.moveTo(50,H/2+90);cx.lineTo(W-50,H/2+90);cx.moveTo(W/2,H/2-90);cx.lineTo(W/2,H/2+90);cx.stroke();
+ cx.fillStyle='rgba(255,255,255,.9)';cx.fillRect(14,H/2-2,W-28,4);
+ cx.fillStyle='#fff';cx.fillRect(G.cx-35,34,70,8);cx.fillStyle='#D4E34A';cx.fillRect(G.px-35,438,70,8);
+ var b=G.ball;cx.beginPath();cx.arc(b.x,b.y,7,0,6.283);cx.fillStyle='#e8f24a';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.stroke();
+ if(G.wait>0&&G.run&&!G.over){cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(60,H/2-26,W-120,52);cx.fillStyle='#fff';cx.font='700 22px Arial';cx.textAlign='center';cx.fillText(G.server===0?'Your serve...':'Computer serves...',W/2,H/2+8)}}
+var last=0,raf=0;
+function gLoop(t){raf=requestAnimationFrame(gLoop);if(document.hidden){last=t;return}var dt=Math.min(.033,(t-last)/1000||0);last=t;gStep(dt);gDraw()}
+function gStart(d){gNew(d);G.run=true;$('gMsg').textContent=store('tbMT'+d)?'Wins on '+DIFF[d].name+': '+store('tbMT'+d):'';[].forEach.call($('gDiff').children,function(b){b.className=(+b.getAttribute('data-d')===d)?'pri':''});gDraw_score();if(!raf){last=performance.now();raf=requestAnimationFrame(gLoop)}}
+$('gDiff').onclick=function(e){var d=e.target.getAttribute&&e.target.getAttribute('data-d');if(d!=null){$('gOv').className='govr';gStart(+d)}};
+function px(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.width*W}
+cv.addEventListener('pointermove',function(e){if(G.run)G.tx=px(e)});cv.addEventListener('pointerdown',function(e){if(G.run)G.tx=px(e);try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener('keydown',function(e){if(!G.run||G.over)return;if(e.key==='ArrowLeft'){G.tx=Math.max(35,G.tx-46);e.preventDefault()}if(e.key==='ArrowRight'){G.tx=Math.min(W-35,G.tx+46);e.preventDefault()}});
+gNew(1);gDraw_score();gDraw();cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,0,W,H);cx.fillStyle='#fff';cx.font='700 26px Arial';cx.textAlign='center';cx.fillText('Pick a level to start',W/2,H/2);G.run=false;
+var gb=$('gDiff').children;[].forEach.call(gb,function(b){b.className=''});
+window.__mt={start:gStart,step:gStep,G:function(){return G},setX:function(x){G.tx=x;G.px=x},cpuX:function(x){G.cx=x}};
+
+/* ===== 2. SERVE CHALLENGE ===== */
+var V={};
+function vNew(){V={n:0,score:0,faults:0,t:0,run:false,speed:1.6,res:''}}
+function vPos(){return .5+.5*Math.sin(V.t*V.speed*3.1)}
+function vDraw(){var box=$('vBox');if(!V.run&&V.n===0){box.innerHTML='<div class="fb"><button type="button" class="pri" id="vGo">Start serving</button></div><p class="fp">'+(store('tbServeBest')?'YOUR BEST: '+esc(store('tbServeBest'))+' / 30':'')+'</p>';$('vGo').onclick=function(){vNew();V.run=true;vDraw();vTick()};return}
+ if(V.n>=10){return}
+ box.innerHTML='<div class="fp">SERVE '+(V.n+1)+' OF 10 &middot; SCORE '+V.score+(V.faults?' &middot; FAULT':'')+'</div><div class="vm" id="vM"><i id="vI" style="left:'+(vPos()*100)+'%"></i></div><div class="vres" id="vR">'+esc(V.res)+'</div><div class="fb"><button type="button" class="pri" id="vS">SERVE!</button></div>';$('vS').onclick=vHit}
+function vTick(){if(!V.run)return;var i=$('vI');if(i)i.style.left=(vPos()*100)+'%';V.raf=requestAnimationFrame(function(t){V.t=t/1000;vTick()})}
+function vZone(p){var d=Math.abs(p-.5);return d<=.15?'ace':(d<=.30?'in':'fault')}
+function vHit(){if(!V.run)return;var z=vZone(vPos()),m;
+ if(z==='ace'){V.score+=3;V.faults=0;m='ACE! +3'}else if(z==='in'){V.score+=1;V.faults=0;m='In. +1'}else{V.faults++;if(V.faults>=2){m='Double fault! 0';V.faults=0;V.n++}else m='Fault. Second serve...'}
+ if(z!=='fault')V.n++;V.res=m;V.speed=Math.min(3.2,V.speed+.12);
+ if(V.n>=10){V.run=false;cancelAnimationFrame(V.raf);vEnd();return}
+ var r=$('vR');if(r)r.textContent=m;var f=document.querySelector('#vBox .fp');if(f)f.innerHTML='SERVE '+(V.n+1)+' OF 10 &middot; SCORE '+V.score+(V.faults?' &middot; FAULT':'')}
+function vEnd(){var s=V.score,b=parseInt(store('tbServeBest')||'0',10);if(s>b)store('tbServeBest',String(s));var rate=s>=24?'Wimbledon-ready!':s>=16?'Great serving.':s>=8?'Solid. Keep practising.':'Warm-up needed!';
+ var t='I scored '+s+'/30 on the TennisByte Serve Challenge! Can you beat me? https://tennisbyte.com/fun#serve';
+ $('vBox').innerHTML='<div class="big">'+s+' / 30</div><p>'+rate+'</p><div class="fb"><button type="button" class="pri" id="vAg">Play again</button></div><p class="fp" id="vMs"></p>';$('vAg').onclick=function(){V.n=0;V.run=false;vDraw()};shareBtns(t,$('vBox'),$('vMs'))}
+vNew();vDraw();
+window.__sv={V:function(){return V},hit:vHit,setT:function(t){V.t=t},pos:vPos,zone:vZone,go:function(){$('vGo').click()}};
+
+/* ===== 3. MEMORY MATCH ===== */
+var EM=['\ud83c\udfbe','\ud83c\udfc6','\ud83e\udd47','\ud83d\udc5f','\ud83e\udde2','\ud83e\udd64','\u23f1\ufe0f','\ud83c\udfdf\ufe0f'],MS={};
+function mShuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function mNew(){MS={cards:mShuffle(EM.concat(EM)),open:[],found:0,moves:0,lock:false,done:[]};mDraw()}
+function mDraw(){var b=$('mBox'),best=store('tbMemBest');b.innerHTML='<div class="fp">MOVES '+MS.moves+' &middot; PAIRS '+MS.found+'/8'+(best?' &middot; BEST '+esc(best):'')+'</div><div class="mg" id="mG"></div>';var g=$('mG');MS.cards.forEach(function(c,i){var k=document.createElement('button');k.type='button';k.setAttribute('aria-label','Card '+(i+1));var shown=MS.done.indexOf(i)>=0||MS.open.indexOf(i)>=0;k.className=MS.done.indexOf(i)>=0?'m':(shown?'f':'');k.textContent=shown?c:'?';k.style.color=shown?'':'#fff';k.onclick=function(){mFlip(i)};g.appendChild(k)})}
+function mFlip(i){if(MS.lock||MS.open.indexOf(i)>=0||MS.done.indexOf(i)>=0)return;MS.open.push(i);if(MS.open.length===2){MS.moves++;var a=MS.open[0],c=MS.open[1];if(MS.cards[a]===MS.cards[c]){MS.done.push(a,c);MS.found++;MS.open=[];mDraw();if(MS.found===8)mEnd();return}MS.lock=true;mDraw();setTimeout(function(){MS.open=[];MS.lock=false;mDraw()},window.__fast?10:800);return}mDraw()}
+function mEnd(){var b=parseInt(store('tbMemBest')||'999',10);if(MS.moves<b)store('tbMemBest',String(MS.moves));var t='I matched all the tennis pairs in '+MS.moves+' moves on TennisByte! Can you beat me? https://tennisbyte.com/fun#memory';$('mBox').innerHTML='<div class="big">'+MS.moves+' moves</div><p>'+(MS.moves<=10?'Brilliant memory!':MS.moves<=16?'Well played.':'Nice. Try for fewer moves.')+'</p><div class="fb"><button type="button" class="pri" id="mAg">Play again</button></div><p class="fp" id="mMs"></p>';$('mAg').onclick=mNew;shareBtns(t,$('mBox'),$('mMs'))}
+mNew();
+window.__mm={M:function(){return MS},flip:mFlip};
+
+/* ===== 4. WORD GUESS ===== */
+var WORDS=['SERVE','COURT','SMASH','SLICE','DEUCE','RALLY','GRASS','FAULT','BREAK','MATCH','COACH','TOWEL','BALLS','GAMES'],WS={};
+var KB=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+function wNew(daily){WS={word:daily?WORDS[day%WORDS.length]:WORDS[Math.floor(Math.random()*WORDS.length)],rows:[],cur:'',done:false,won:false,daily:daily,keys:{}};wDraw()}
+function wScore(g,w){var r=['n','n','n','n','n'],used=[0,0,0,0,0],i;for(i=0;i<5;i++)if(g[i]===w[i]){r[i]='g';used[i]=1}for(i=0;i<5;i++)if(r[i]!=='g'){for(var j=0;j<5;j++)if(!used[j]&&r[j]!=='g'&&g[i]===w[j]){r[i]='y';used[j]=1;break}}return r}
+function wDraw(){var b=$('wBox'),h='<div class="wg" id="wG">';for(var r=0;r<6;r++){h+='<div class="wr">';var row=WS.rows[r],cur=(r===WS.rows.length&&!WS.done)?WS.cur:'';for(var c=0;c<5;c++){var ch=row?row.g[c]:(cur[c]||''),cl=row?row.r[c]:'';h+='<span class="'+cl+'">'+esc(ch)+'</span>'}h+='</div>'}h+='</div>';
+ h+='<div class="wk" id="wK">'+KB.map(function(k,ri){return '<div>'+(ri===2?'<button type="button" class="w" data-k="ENTER">ENTER</button>':'')+k.split('').map(function(c){return '<button type="button" class="'+(WS.keys[c]||'')+'" data-k="'+c+'">'+c+'</button>'}).join('')+(ri===2?'<button type="button" class="w" data-k="BACK">&#9003;</button>':'')+'</div>'}).join('')+'</div><p class="fp" id="wM"></p>';
+ b.innerHTML=h;$('wK').onclick=function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(k)wKey(k)}}
+function wKey(k){if(WS.done)return;if(k==='BACK'){WS.cur=WS.cur.slice(0,-1);wDraw();return}if(k==='ENTER'){if(WS.cur.length<5){$('wM').textContent='Type five letters first.';return}var r=wScore(WS.cur,WS.word);WS.rows.push({g:WS.cur,r:r});r.forEach(function(x,i){var c=WS.cur[i],p=WS.keys[c];if(x==='g'||(x==='y'&&p!=='g')||(x==='n'&&!p))WS.keys[c]=x});if(WS.cur===WS.word){WS.done=true;WS.won=true}else if(WS.rows.length>=6){WS.done=true}WS.cur='';wDraw();if(WS.done)wEnd();return}
+ if(/^[A-Z]$/.test(k)&&WS.cur.length<5){WS.cur+=k;wDraw()}}
+function wEnd(){var n=WS.rows.length,grid=WS.rows.map(function(r){return r.r.map(function(x){return x==='g'?'\ud83d\udfe9':x==='y'?'\ud83d\udfe8':'\u2b1b'}).join('')}).join('\n'),t='TennisByte word '+(WS.won?n:'X')+'/6\n'+grid+'\nhttps://tennisbyte.com/fun#word';
+ var m=$('wM');m.innerHTML=(WS.won?'<b>You got it in '+n+'!</b> ':'<b>The word was '+esc(WS.word)+'.</b> ')+'<br>';var a=document.createElement('div');m.appendChild(a);var ag=document.createElement('div');ag.className='fb';ag.innerHTML='<button type="button" class="pri" id="wR">New random word</button>';a.appendChild(ag);$('wR').onclick=function(){wNew(false)};var s=document.createElement('p');s.className='fp';a.appendChild(s);shareBtns(t,a,s)}
+document.addEventListener('keydown',function(e){var f=document.activeElement;if(f&&(f.tagName==='INPUT'||f.tagName==='TEXTAREA'))return;if(!$('wBox')||!$('wBox').contains(document.activeElement)&&document.activeElement!==document.body)return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'){wKey('ENTER')}else if(e.key==='Backspace'){wKey('BACK')}else if(/^[a-zA-Z]$/.test(e.key)){wKey(e.key.toUpperCase())}else return;if(document.activeElement===document.body&&document.querySelector('#wBox').matches(':hover'))e.preventDefault()});
+wNew(true);
+window.__wd={W:function(){return WS},key:wKey,score:wScore,words:WORDS};
 })();
 </script>
 </main><footer><a href="/rankings">Rankings</a><a href="/warm-up">Warm-up</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><p>&copy; 2026 Rizwan Siddiqi. An independent fan site.</p></footer></body></html>
