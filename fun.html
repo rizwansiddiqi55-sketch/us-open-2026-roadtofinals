@@ -332,17 +332,27 @@ function fig(x,fy,c,front,mv,sw,u,hx,hy){var t=G.t||0,st=mv?Math.sin(t*15+(front
 function personNear(x,y,c,mv,sw){fig(x,y+106,c,0,mv,sw,1.04,x+2.7,y+36)}
 function personFar(x,y,c,mv,sw){fig(x,y-12,c,1,mv,sw,1.0,x-2.6,y-40)}
 function racket(x,y,w,col,rot,far){cx.save();if(far){cx.translate(0,y);cx.scale(1,-1);cx.translate(0,-y)}
- cx.fillStyle='rgba(0,0,0,.16)';cx.beginPath();cx.ellipse(x+5,y+9,w/2,10.5,0,0,6.283);cx.fill();
- cx.translate(x,y+27);cx.rotate(rot);cx.translate(-x,-(y+27));cx.lineCap='round';
- // grip with tape stripes and a butt cap
- cx.strokeStyle='#26221f';cx.lineWidth=5.2;cx.beginPath();cx.moveTo(x,y+27);cx.lineTo(x,y+15);cx.stroke();cx.strokeStyle='rgba(255,255,255,.28)';cx.lineWidth=1;for(var g=y+16;g<y+27;g+=3){cx.beginPath();cx.moveTo(x-2.4,g);cx.lineTo(x+2.4,g+1.5);cx.stroke()}cx.fillStyle='#111';cx.beginPath();cx.ellipse(x,y+27.6,3.2,1.7,0,0,6.283);cx.fill();
- // throat
- cx.strokeStyle=col;cx.lineWidth=2.6;cx.beginPath();cx.moveTo(x-1.8,y+16);cx.lineTo(x-6.5,y+9.5);cx.moveTo(x+1.8,y+16);cx.lineTo(x+6.5,y+9.5);cx.stroke();
+ var a=w/2,b=11.5;
+ function head(ax,bx){cx.beginPath();for(var i=0;i<=48;i++){var th=i/48*6.2832,s=Math.sin(th),ex=1-.1*Math.max(0,s);var px=x+ax*Math.cos(th)*ex*(s<0?1:.9+.1*(1-s)),py=y+bx*s*(s<0?1:1.08);i?cx.lineTo(px,py):cx.moveTo(px,py)}cx.closePath()}
+ cx.fillStyle='rgba(0,0,0,.16)';cx.beginPath();cx.ellipse(x+5,y+10,a,10.5,0,0,6.283);cx.fill();
+ cx.translate(x,y+31);cx.rotate(rot);cx.translate(-x,-(y+31));cx.lineCap='round';cx.lineJoin='round';
+ // handle: tapered grip, leather texture, overgrip spiral, butt cap
+ var gg=cx.createLinearGradient(x-3.4,0,x+3.4,0);gg.addColorStop(0,'#3a3430');gg.addColorStop(.5,'#1d1a18');gg.addColorStop(1,'#0e0c0b');
+ cx.fillStyle=gg;cx.beginPath();cx.moveTo(x-2.6,y+17);cx.lineTo(x+2.6,y+17);cx.lineTo(x+3.5,y+30);cx.lineTo(x-3.5,y+30);cx.closePath();cx.fill();
+ cx.strokeStyle='rgba(255,255,255,.34)';cx.lineWidth=.9;for(var g=y+18;g<y+30;g+=2.8){cx.beginPath();cx.moveTo(x-3.2,g+1.6);cx.lineTo(x+3.2,g-.4);cx.stroke()}
+ cx.fillStyle='#0b0a0a';cx.beginPath();cx.ellipse(x,y+30.4,3.7,1.8,0,0,6.283);cx.fill();cx.fillStyle=col;cx.fillRect(x-3.5,y+29,7,1.2);
+ // throat: open triangle with a bridge and cross strings
+ cx.strokeStyle=sh(col,-.3);cx.lineWidth=3.2;cx.beginPath();cx.moveTo(x-2.2,y+17);cx.lineTo(x-7,y+9);cx.moveTo(x+2.2,y+17);cx.lineTo(x+7,y+9);cx.stroke();
+ cx.strokeStyle=col;cx.lineWidth=2.2;cx.beginPath();cx.moveTo(x-2.2,y+17);cx.lineTo(x-7,y+9);cx.moveTo(x+2.2,y+17);cx.lineTo(x+7,y+9);cx.moveTo(x-5.2,y+12.4);cx.lineTo(x+5.2,y+12.4);cx.stroke();
  // string bed
- cx.save();cx.beginPath();cx.ellipse(x,y,w/2,10.5,0,0,6.283);cx.clip();cx.fillStyle='rgba(255,255,255,.1)';cx.fillRect(x-w/2,y-11,w,22);cx.strokeStyle='rgba(255,255,255,.82)';cx.lineWidth=.7;
- for(var i=-w/2;i<=w/2;i+=4.4){cx.beginPath();cx.moveTo(x+i,y-11);cx.lineTo(x+i,y+11);cx.stroke()}for(var j=-10;j<=10;j+=3.3){cx.beginPath();cx.moveTo(x-w/2,y+j);cx.lineTo(x+w/2,y+j);cx.stroke()}cx.restore();
- // frame with a highlight
- cx.strokeStyle=sh(col,-.35);cx.lineWidth=4.8;cx.beginPath();cx.ellipse(x,y,w/2,10.5,0,0,6.283);cx.stroke();cx.strokeStyle=col;cx.lineWidth=3.4;cx.beginPath();cx.ellipse(x,y,w/2,10.5,0,0,6.283);cx.stroke();cx.strokeStyle='rgba(255,255,255,.45)';cx.lineWidth=1;cx.beginPath();cx.ellipse(x,y,w/2-.6,9.9,0,Math.PI*1.1,Math.PI*1.9);cx.stroke();
+ cx.save();head(a-1.2,b-1.2);cx.clip();var sb=cx.createLinearGradient(0,y-b,0,y+b);sb.addColorStop(0,'rgba(255,255,255,.2)');sb.addColorStop(1,'rgba(255,255,255,.05)');cx.fillStyle=sb;cx.fillRect(x-a,y-b,w,2*b);
+ cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=.55;for(var i=-a;i<=a;i+=3.1){cx.beginPath();cx.moveTo(x+i,y-b);cx.lineTo(x+i,y+b);cx.stroke()}for(var j=-b;j<=b;j+=2.5){cx.beginPath();cx.moveTo(x-a,y+j);cx.lineTo(x+a,y+j);cx.stroke()}
+ // sweet spot: centre of the strings is where a hit goes straight
+ cx.strokeStyle='rgba(212,227,74,.95)';cx.lineWidth=1.1;cx.beginPath();cx.arc(x,y,3.6,0,6.283);cx.moveTo(x-6,y);cx.lineTo(x-3.6,y);cx.moveTo(x+3.6,y);cx.lineTo(x+6,y);cx.moveTo(x,y-5.6);cx.lineTo(x,y-3.6);cx.moveTo(x,y+3.6);cx.lineTo(x,y+5.6);cx.stroke();cx.restore();
+ // frame: dark edge, coloured body, highlight and a stripe on the bumper
+ cx.strokeStyle=sh(col,-.45);cx.lineWidth=5;head(a,b);cx.stroke();cx.strokeStyle=col;cx.lineWidth=3.4;head(a,b);cx.stroke();
+ cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=.9;cx.beginPath();for(var q=1.12;q<1.9;q+=.06){var th=q*Math.PI,px=x+(a-.8)*Math.cos(th),py=y+(b-.8)*Math.sin(th);q<1.13?cx.moveTo(px,py):cx.lineTo(px,py)}cx.stroke();
+ cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(x-a*.3,y-b-.2);cx.lineTo(x+a*.3,y-b-.2);cx.stroke();
  cx.restore()}
 function gDraw(){cx.clearRect(0,0,W,CH_);var bg=cx.createLinearGradient(0,0,0,CH_);bg.addColorStop(0,'#2a6e50');bg.addColorStop(1,'#34805d');cx.fillStyle=bg;cx.fillRect(0,0,W,CH_);cx.save();cx.translate(0,OY);
  var cg=cx.createLinearGradient(0,TOP,0,BOT);cg.addColorStop(0,'#3a977a');cg.addColorStop(.5,'#3f9f78');cg.addColorStop(1,'#378f6e');cx.fillStyle=cg;cx.fillRect(SIDE,TOP,W-2*SIDE,BOT-TOP);
