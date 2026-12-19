@@ -43,6 +43,10 @@
       }
     },
     {
+      "src": "^/play/?$",
+      "dest": "/play.html"
+    },
+    {
       "src": "^/fun/?$",
       "dest": "/fun.html"
     },
