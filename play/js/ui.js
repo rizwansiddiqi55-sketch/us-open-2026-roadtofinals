@@ -41,7 +41,7 @@ function PlayerEditor({ profile, setProfile }) {
 // ---------------- main menu ----------------
 function Menu({ go, records, career }) {
   return h('div', { className: 'ut-screen menu' }, h('div', { className: 'ut-hero' },
-    h('div', { className: 'ut-logo' }, h('small', null, 'TENNISBYTE'), h('h1', null, 'ULTIMATE', h('br'), 'TENNIS'), h('p', null, 'Realistic 3D tennis in your browser')),
+    h('div', { className: 'ut-logo' }, h('a', { className: 'ut-site', href: '/home' }, '‹ TennisByte.com'), h('small', null, 'TENNISBYTE'), h('h1', null, 'ULTIMATE', h('br'), 'TENNIS'), h('p', null, 'Realistic 3D tennis in your browser')),
     h('div', { className: 'ut-menu' },
       h(Btn, { kind: 'primary', onClick: () => go('quick') }, 'Quick Match'),
       h(Btn, { onClick: () => go('career') }, career ? 'Career · Continue' : 'Career Mode'),
@@ -117,7 +117,7 @@ function Game({ api, cfg, onExit, onOver, settings, setSettings }) {
     paused && h('div', { className: 'ut-pause' }, h('div', null, h('h2', null, 'Paused'),
       h(Btn, { kind: 'primary', onClick: () => { eng.paused = false; setPaused(false) } }, 'Resume'),
       h(Seg, { label: 'Camera', value: eng.camMode, onChange: v => { eng.camMode = v; setSettings({ ...settings, camera: v }) }, options: [['broadcast', 'Broadcast'], ['low', 'Low'], ['side', 'Side'], ['top', 'Top']] }),
-      h(Btn, { onClick: () => onExit() }, 'Quit to menu'))));
+      h(Btn, { onClick: () => onExit() }, 'Quit to menu'), h('a', { className: 'ut-site', href: '/home' }, '‹ Back to TennisByte.com'))));
 }
 
 // ---------------- results ----------------
@@ -127,7 +127,7 @@ function Results({ res, onNext, onMenu, nextLabel, again }) {
   return h(Panel, { title: win ? 'Victory!' : 'Match over' },
     h('div', { className: 'ut-final' }, h('div', { className: 'who' }, win ? '🏆' : '🎾', ' ', res.names[res.winner] + (res.names[res.winner] === 'You' ? ' win' : ' wins')), h('table', { className: 'sc' }, h('tbody', null, [0, 1].map(i => h('tr', { key: i }, h('td', null, res.names[i]), res.sets.map((st, k) => h('td', { key: k, className: st[i] > st[1 - i] ? 'w' : '' }, st[i])))))), h('p', { className: 'lg' }, 'Longest rally: ', res.longest, ' shots')),
     h('table', { className: 'ut-stats' }, h('tbody', null, rows.map(r => h('tr', { key: r[0] }, h('td', null, r[1]), h('th', null, r[0]), h('td', null, r[2]))))),
-    h('div', { className: 'ut-row' }, onNext && h(Btn, { kind: 'primary', onClick: onNext }, nextLabel), again && h(Btn, { onClick: again }, 'Rematch'), h(Btn, { onClick: onMenu }, 'Main menu')));
+    h('div', { className: 'ut-row' }, onNext && h(Btn, { kind: 'primary', onClick: onNext }, nextLabel), again && h(Btn, { onClick: again }, 'Rematch'), h(Btn, { onClick: onMenu }, 'Main menu'), h('a', { className: 'ut-site', href: '/home' }, 'TennisByte.com')));
 }
 
 // ---------------- tournament / career bracket ----------------
