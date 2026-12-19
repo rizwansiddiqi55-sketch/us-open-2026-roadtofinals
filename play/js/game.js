@@ -260,7 +260,7 @@ export class Engine {
     const sw = pl.swing; if (!sw) return; sw.t += dt;
     const st = STROKES[sw.name], dur = st.dur, tc = dur * st.contact;
     if (sw.name !== 'serve') { if (!sw.hit && sw.t >= tc) this.doContact(pl); }
-    if (sw.t >= dur) { pl.swing = null; }
+    if (sw.t >= dur || (sw.name === 'serve' && this.phase !== 'serve' && sw.t >= tc + 0.12)) { pl.swing = null; }
   }
   aiServePlan() {
     const s = this.serverId, lv = this.ai[s].lv, second = this.serveNum === 2;
