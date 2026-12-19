@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D Yoga Studio · guided classes & pose library | Tennisbyte</title>
+<meta name="description" content="Free interactive 3D yoga studio: animated instructors, 32 poses with instructions, guided classes from 5 to 60 minutes, breathing and meditation, plus progress tracking. Great recovery for tennis players.">
+<meta name="theme-color" content="#2f4a3a">
+<link rel="canonical" href="https://tennisbyte.com/yoga">
+<link rel="icon" href="/icons/atp-icon-192.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TennisByte"><meta property="og:title" content="3D Yoga Studio | TennisByte"><meta property="og:description" content="Animated 3D instructors, 32 poses, guided classes, breathing and meditation."><meta property="og:url" content="https://tennisbyte.com/yoga">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/yoga/css/yoga.css">
+</head>
+<body>
+<div id="app" class="tab-home">
+  <div id="stagewrap"><canvas id="stage"></canvas></div>
+  <header id="top"><a class="brand" href="/home" title="Back to TennisByte">‹ <b>TennisByte</b> <span>Yoga</span></a><nav id="nav" aria-label="Yoga sections"></nav>
+    <div class="tools"><button id="btnSound" class="ibtn" title="Sound on/off" aria-label="Sound">🔊</button><button id="btnFull" class="ibtn" title="Full screen" aria-label="Full screen">⛶</button></div></header>
+  <main id="panel" class="glass" tabindex="-1"></main>
+  <div id="dock" class="glass"></div>
+  <div id="hud"></div>
+  <div id="toast" role="status"></div>
+  <div id="modal"></div>
+</div>
+<noscript><p style="padding:20px">The 3D Yoga Studio needs JavaScript.</p></noscript>
+<script type="module" src="/yoga/js/app.js"></script>
+</body>
+</html>

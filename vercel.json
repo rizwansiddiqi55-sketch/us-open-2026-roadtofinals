@@ -47,6 +47,10 @@
       "dest": "/play.html"
     },
     {
+      "src": "^/yoga/?$",
+      "dest": "/yoga.html"
+    },
+    {
       "src": "^/fun/?$",
       "dest": "/fun.html"
     },
