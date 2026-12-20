@@ -115,10 +115,17 @@ function rLibrary() {
   $('#libq').oninput = e => { libQ = e.target.value.toLowerCase(); const pos = e.target.selectionStart; rLibrary(); const q = $('#libq'); q.focus(); q.setSelectionRange(pos, pos); };
   demo('tadasana'); stage.view = 'three';
 }
+let PHOTOS = null;
+fetch('/yoga/data/photos.json').then(r => r.ok ? r.json() : {}).then(j => { PHOTOS = j; }).catch(() => { PHOTOS = {}; });
+function photoHTML(id) {
+  const L = (PHOTOS && PHOTOS[id]) || [];
+  if (!L.length) return `<div class="ph-box"><h4>Real photos</h4><p class="ph-none">No openly licensed photo is available for this pose yet. Use the 3D demonstration.</p></div>`;
+  return `<div class="ph-box"><h4>Real photos</h4><div class="ph-row">${L.map(x => `<figure><a href="${esc(x.page)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.thumb)}" alt="${esc(x.alt || '')}" width="${x.w}" height="${x.h}"></a><figcaption>${esc(x.artist)} · <a href="${esc(x.licenseUrl || x.page)}" target="_blank" rel="noopener">${esc(x.license)}</a> · <a href="${esc(x.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`).join('')}</div></div>`;
+}
 function openPose(id) {
   const p = POSE_BY_ID[id], r = p.regress && POSE_BY_ID[p.regress]; demo(id);
   const m = $('#modal'); m.className = 'on'; m.innerHTML = `<div class="mbox glass"><button class="x" aria-label="Close">×</button><div class="row" style="align-items:flex-start;gap:16px"><div class="card" style="width:170px;flex:none"><div class="th">${thumb(id)}</div></div><div style="flex:1;min-width:220px"><h2>${esc(p.name)}</h2><p><i>${esc(p.sk)}</i></p><p>${lvTag(p)} ${esc(p.desc)}</p><p><b>Recommended duration:</b> ${p.dur} seconds</p><div class="row"><button class="btn" data-m="demo">▶ Demonstrate in 3D</button><button class="btn alt" data-m="fav">${D().favPoses.includes(id) ? '★ Favourited' : '☆ Favourite'}</button>${r ? `<button class="btn alt" data-m="easy">Easier: ${esc(r.name)}</button>` : ''}</div></div></div>
-  <div class="mgrid"><div><h4>Instructions</h4><ol>${p.inst.map(i => `<li>${esc(i)}</li>`).join('')}</ol></div><div><h4>Benefits</h4><ul>${p.benefits.map(i => `<li>${esc(i)}</li>`).join('')}</ul><h4>Breathing</h4><p>${esc(p.breath)}</p></div><div><h4>Safety precautions</h4><ul>${p.safety.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div><div><h4>Common mistakes</h4><ul>${p.mistakes.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></div></div>`;
+  ${photoHTML(id)}<div class="mgrid"><div><h4>Instructions</h4><ol>${p.inst.map(i => `<li>${esc(i)}</li>`).join('')}</ol></div><div><h4>Benefits</h4><ul>${p.benefits.map(i => `<li>${esc(i)}</li>`).join('')}</ul><h4>Breathing</h4><p>${esc(p.breath)}</p></div><div><h4>Safety precautions</h4><ul>${p.safety.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div><div><h4>Common mistakes</h4><ul>${p.mistakes.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></div></div>`;
   const close = () => { m.className = ''; m.innerHTML = ''; }; m.querySelector('.x').onclick = close; m.onclick = e => { if (e.target === m) close(); };
   m.querySelector('[data-m=demo]').onclick = () => { close(); dockTab = 'pose'; demoId = id; go('studio'); };
   m.querySelector('[data-m=fav]').onclick = e => { const f = D().favPoses, i = f.indexOf(id); i >= 0 ? f.splice(i, 1) : f.push(id); store.save(); e.target.textContent = i >= 0 ? '☆ Favourite' : '★ Favourited'; };
