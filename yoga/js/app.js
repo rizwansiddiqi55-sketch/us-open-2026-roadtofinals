@@ -109,18 +109,18 @@ function rLibrary() {
   $('#panel').innerHTML = `<h2>Yoga Library</h2><p>${POSES.length} poses with 3D demonstrations, instructions, benefits, breathing and safety guidance.</p>
   <div class="row"><input id="libq" placeholder="Search poses (e.g. warrior, hips)" value="${esc(libQ)}" style="flex:1;min-width:180px;border-radius:999px;border:1px solid var(--line);padding:9px 15px;font:inherit"></div>
   <div class="chips">${[['all', 'All'], ['B', 'Beginner'], ['I', 'Intermediate'], ['A', 'Advanced'], ['M', 'Meditation'], ['F', 'Foundation']].map(([k, n]) => `<button class="chip ${libLevel === k ? 'on' : ''}" data-l="${k}">${n}</button>`).join('')}</div>
-  <div class="grid">${list.map(p => `<button class="card" data-p="${p.id}"><div class="th" data-th="${p.id}">${thumb(p.id)}</div><h4>${esc(p.name)}</h4><small>${esc(p.sk)}</small><div>${lvTag(p)}<small>${p.cat} · ${p.dur}s</small></div></button>`).join('') || '<p>No poses match.</p>'}</div>`;
+  <div class="grid">${list.map(p => `<button class="card" data-p="${p.id}"><div class="th" data-th="${p.id}">${thumb(p.id)}</div>${PHOTOS && PHOTOS[p.id] ? '<span class="ph-tag">📷 Real photo</span>' : ''}<h4>${esc(p.name)}</h4><small>${esc(p.sk)}</small><div>${lvTag(p)}<small>${p.cat} · ${p.dur}s</small></div></button>`).join('') || '<p>No poses match.</p>'}</div>`;
   const P = $('#panel'); P.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { libLevel = b.dataset.l; rLibrary(); });
   P.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPose(b.dataset.p));
   $('#libq').oninput = e => { libQ = e.target.value.toLowerCase(); const pos = e.target.selectionStart; rLibrary(); const q = $('#libq'); q.focus(); q.setSelectionRange(pos, pos); };
   demo('tadasana'); stage.view = 'three';
 }
 let PHOTOS = null;
-fetch('/yoga/data/photos.json').then(r => r.ok ? r.json() : {}).then(j => { PHOTOS = j; }).catch(() => { PHOTOS = {}; });
+fetch('/yoga/data/photos.json').then(r => r.ok ? r.json() : {}).then(j => { PHOTOS = j; if (tab === 'library') rLibrary(); }).catch(() => { PHOTOS = {}; });
 function photoHTML(id) {
   const L = (PHOTOS && PHOTOS[id]) || [];
   if (!L.length) return `<div class="ph-box"><h4>Real photos</h4><p class="ph-none">No openly licensed photo is available for this pose yet. Use the 3D demonstration.</p></div>`;
-  return `<div class="ph-box"><h4>Real photos</h4><div class="ph-row">${L.map(x => `<figure><a href="${esc(x.page)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.thumb)}" alt="${esc(x.alt || '')}" width="${x.w}" height="${x.h}"></a><figcaption>${esc(x.artist)} · <a href="${esc(x.licenseUrl || x.page)}" target="_blank" rel="noopener">${esc(x.license)}</a> · <a href="${esc(x.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`).join('')}</div></div>`;
+  return `<div class="ph-box"><h4>Real photos</h4><div class="ph-row">${L.map(x => `<figure><a href="${esc(x.page)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.thumb)}" alt="${esc(x.alt || '')}" width="${x.w}" height="${x.h}"></a><figcaption>${esc(x.artist)} · <a href="${esc(x.licenseUrl || x.page)}" target="_blank" rel="noopener">${esc(x.license)}</a> · <a href="${esc(x.page)}" target="_blank" rel="noopener">Wikimedia Commons</a> (resized)</figcaption></figure>`).join('')}</div></div>`;
 }
 function openPose(id) {
   const p = POSE_BY_ID[id], r = p.regress && POSE_BY_ID[p.regress]; demo(id);
