@@ -20,7 +20,7 @@
 .tbnav nav a:hover,.tbnav nav a[aria-current=page]{background:#D4E34A;color:#0F2350;border-color:#D4E34A}
 .tbnav nav a.live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;margin-right:6px;vertical-align:middle;animation:tbp 1.4s infinite}
 @keyframes tbp{50%{opacity:.35}}
-@media(min-width:640px){.tbnav .tools .lb{display:inline}.tbnav nav{justify-content:flex-start}}@media(min-width:900px){.tbnav nav{justify-content:center}.tbnav .in{row-gap:6px}}
+@media(min-width:640px){.tbnav .tools .lb{display:inline}.tbnav nav{justify-content:flex-start}}@media(min-width:900px){.tbnav nav{justify-content:safe center}.tbnav .in{row-gap:6px}}
 @media(max-width:520px){.tbnav .tblogo{height:44px}.tbnav .brand b{font-size:21px}.tbnav .tools button{padding:7px 10px}}
 html{scroll-behavior:smooth}
 /* overlays */

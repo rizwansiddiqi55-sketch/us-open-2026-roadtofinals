@@ -94,7 +94,7 @@ main.home{background:linear-gradient(180deg,rgba(212,227,74,.10),transparent 420
 <script>try{var t=localStorage.getItem("tbTheme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/css/site.css"><script src="/js/site.js" defer></script>
 </head><body>
-<div class="tbnav"><div class="in"><a class="brand" href="/" aria-label="TennisByte home"><img class="tblogo" src="/icons/tennisbyte-logo-concept1-loop.png" alt="TennisByte logo" width="119" height="52"><b>Tennis<span>Byte</span>.com</b></a><nav aria-label="Site menu"><a href="/home">HOME</a><a href="/atp-finals-2026/#live" class="live">LIVE</a><a href="/atp-finals-2026/#schedule">MATCHES</a><a href="/home#tournaments">TOURNAMENTS</a><a href="/players">PLAYERS</a><a href="/rankings">RANKINGS</a><a href="/h2h">H2H</a><a href="/stats">STATS</a><a href="/news">NEWS</a><a href="/warm-up">FITNESS</a><a href="/fun">FUN</a><a href="/play" target="_blank" rel="noopener">PLAY 3D</a><a href="/yoga">YOGA 3D</a></nav><div class="tools"><button type="button" id="tbSearch" aria-label="Search"><span class="ic">&#128269;</span><span class="lb">Search</span></button><button type="button" id="tbFav" aria-label="Favourites"><span class="ic">&#11088;</span><span class="lb">Favourites</span><span class="cnt"></span></button><button type="button" id="tbTheme" aria-label="Switch to dark mode"><span class="ic">&#127769;</span><span class="lb">Dark</span></button></div></div></div><main class="home">
+<div class="tbnav"><div class="in"><a class="brand" href="/" aria-label="TennisByte home"><img class="tblogo" src="/icons/tennisbyte-logo-concept1-loop.png" alt="TennisByte logo" width="119" height="52"><b>Tennis<span>Byte</span>.com</b></a><nav aria-label="Site menu"><a href="/home">HOME</a><a href="/australian-open">AUS OPEN</a><a href="/australian-open#matches">MATCHES</a><a href="/home#tournaments">TOURNAMENTS</a><a href="/players">PLAYERS</a><a href="/rankings">RANKINGS</a><a href="/h2h">H2H</a><a href="/stats">STATS</a><a href="/news">NEWS</a><a href="/warm-up">FITNESS</a><a href="/fun">FUN</a><a href="/play" target="_blank" rel="noopener">PLAY 3D</a><a href="/yoga">YOGA 3D</a></nav><div class="tools"><button type="button" id="tbSearch" aria-label="Search"><span class="ic">&#128269;</span><span class="lb">Search</span></button><button type="button" id="tbFav" aria-label="Favourites"><span class="ic">&#11088;</span><span class="lb">Favourites</span><span class="cnt"></span></button><button type="button" id="tbTheme" aria-label="Switch to dark mode"><span class="ic">&#127769;</span><span class="lb">Dark</span></button></div></div></div><main class="home">
 <a class="hm-live" id="liveCard" href="#tournaments"><span class="tag mid" id="liveTag">TENNISBYTE</span><h1 id="liveHead">Live tennis scores, rankings &amp; more</h1><p id="liveSub">Tournaments, rankings, fitness tips, games and the 2026 season review.</p><span class="go">SEE THE CALENDAR &rarr;</span></a>
 
 <div class="champs">
@@ -178,9 +178,10 @@ main.home{background:linear-gradient(180deg,rgba(212,227,74,.10),transparent 420
   function range(a,b){ var x=dd(a), y=dd(b||a); if(a===b||!b) return x.d+' '+MON[x.m]; return x.m===y.m?x.d+'–'+y.d+' '+MON[x.m]:x.d+' '+MON[x.m]+' – '+y.d+' '+MON[y.m]; }
   function tags(t){ var h=t.tours.map(function(x){return '<b>'+x+'</b>';}).join(''); if(t.cat) h+='<b class="'+((t.cat==='DUBAI'||t.cat==='ABU DHABI'||t.cat==='QATAR')?'uae':'cat')+'">'+(t.cat==='DUBAI'?'IN DUBAI':(t.cat==='1000'?'1000':t.cat))+'</b>'; return '<div class="tg">'+h+'</div>'; }
   function cc(t){ return 'k'+String(t.cat||'x').toLowerCase().replace(/[^a-z0-9]/g,''); }
-  function card(t,live){ var isAtpF=/nitto atp finals/i.test(t.name); var inner='<span class="st'+(live?' live':'')+'">'+(live?'LIVE NOW':'UPCOMING')+'</span><h3>'+esc(t.name)+'</h3><span class="dt">'+range(t.start,t.end)+(t.venue?' &middot; '+esc(t.venue):'')+'</span>'+tags(t);
-    var star=window.TB?TB.star({k:'t:'+t.name,t:'tournament',n:t.name,u:isAtpF?'/atp-finals-2026/':'/home#tournaments'}):'';
-    return isAtpF?'<a class="tc '+cc(t)+'" href="/atp-finals-2026/">'+inner+star+'</a>':'<div class="tc '+cc(t)+'">'+inner+star+'</div>'; }
+  function pg(n){ return /nitto atp finals/i.test(n)?'/atp-finals-2026/':/^australian open$/i.test(n)?'/australian-open':''; }
+  function card(t,live){ var own=pg(t.name); var inner='<span class="st'+(live?' live':'')+'">'+(live?'LIVE NOW':'UPCOMING')+'</span><h3>'+esc(t.name)+'</h3><span class="dt">'+range(t.start,t.end)+(t.venue?' &middot; '+esc(t.venue):'')+'</span>'+tags(t);
+    var star=window.TB?TB.star({k:'t:'+t.name,t:'tournament',n:t.name,u:own||'/home#tournaments'}):'';
+    return own?'<a class="tc '+cc(t)+'" href="'+own+'">'+inner+star+'</a>':'<div class="tc '+cc(t)+'">'+inner+star+'</div>'; }
   // Automatic headline: live match > the final > champion (7 days) > tournament under way > countdown to the next event
   (function(){
     var card=document.getElementById('liveCard'), tag=document.getElementById('liveTag'), hd=document.getElementById('liveHead'), sb=document.getElementById('liveSub'), go=card.querySelector('.go');
@@ -197,12 +198,12 @@ main.home{background:linear-gradient(180deg,rgba(212,227,74,.10),transparent 420
       if(finDone&&age<7*86400000){ set('CHAMPION',false,fin[fin.winner].name+' wins the title',nm(fin.p1)+' v '+nm(fin.p2)+' in the final at the Nitto ATP Finals, Turin.','SEE ALL RESULTS','/season-2026'); return; }
       if(trn){
         var cur=(trn.now||[]).filter(function(x){ return !(/nitto atp finals/i.test(x.name)&&finDone); })[0];
-        if(cur){ var isN=/nitto atp finals/i.test(cur.name); set('UNDER WAY',false,cur.name+' is under way',range(cur.start,cur.end)+(cur.venue?' · '+cur.venue:''),isN?'OPEN LIVE SCORES':'SEE THE CALENDAR',isN?'/atp-finals-2026/':'#tournaments'); return; }
+        if(cur){ var isN=pg(cur.name); set('UNDER WAY',false,cur.name+' is under way',range(cur.start,cur.end)+(cur.venue?' · '+cur.venue:''),isN?'OPEN LIVE SCORES':'SEE THE CALENDAR',isN||'#tournaments'); return; }
         var nx=(trn.upcoming||[])[0];
         if(nx){ var d=Math.max(0,Math.ceil((Date.parse(nx.start+'T00:00:00+04:00')-now)/86400000)), tail='';
           var uae=(trn.upcoming||[]).filter(function(x){return x.cat==='DUBAI'||x.cat==='ABU DHABI'||x.cat==='QATAR';}).concat(UAE).filter(function(x){return Date.parse(x.start)>now;}).sort(function(a,b){return a.start.localeCompare(b.start);})[0];
           if(uae) tail=' · Next in the region: '+uae.name+', '+range(uae.start,uae.end);
-          set('NEXT UP',false,nx.name+(d<=0?' starts today':' starts in '+d+(d===1?' day':' days')),range(nx.start,nx.end)+tail,'SEE THE CALENDAR','#tournaments'); }
+          set('NEXT UP',false,nx.name+(d<=0?' starts today':' starts in '+d+(d===1?' day':' days')),range(nx.start,nx.end)+tail,pg(nx.name)?'DRAW, SCORES AND MATCHES':'SEE THE CALENDAR',pg(nx.name)||'#tournaments'); }
       }
     });
   })();

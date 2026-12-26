@@ -59,6 +59,10 @@
       "dest": "/season-2026.html"
     },
     {
+      "src": "^/australian-open/?$",
+      "dest": "/australian-open.html"
+    },
+    {
       "src": "^/al-habtoor/?$",
       "dest": "/al-habtoor.html"
     },
