@@ -59,6 +59,10 @@
       "dest": "/season-2026.html"
     },
     {
+      "src": "^/simulator/?$",
+      "dest": "/simulator.html"
+    },
+    {
       "src": "^/australian-open/?$",
       "dest": "/australian-open.html"
     },
